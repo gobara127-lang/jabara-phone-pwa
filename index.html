@@ -3,46 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>جباره فون — إدارة المحل والمبيعات</title>
-  <meta name="description" content="تطبيق متكامل لمحل جباره فون بكوستي السوق الكبير لبيع الهواتف الذكية والإكسسوارات وإدارة الصيانة والمخزون والفواتير." />
-  <meta name="theme-color" content="#0f172a" />
+  <title>جبارة فون — GOBARA phone | كوستي السوق الكبير</title>
+  <meta name="description" content="التطبيق الرسمي لمحل جبارة فون بكوستي السوق الكبير (0912703131) — أحدث هواتف سامسونج وهواوي وريلمي وهونر من 2024 إلى 2026، صيانة فورية، وفواتير." />
+  <meta name="theme-color" content="#0b4f54" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="جباره فون" />
+  <meta name="apple-mobile-web-app-title" content="جبارة فون" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <!-- App Shell -->
+<body>
   <div id="app" class="flex flex-col min-h-screen">
     <!-- Top Header -->
-    <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)]">
+    <header class="sticky top-0 z-30 brand-header">
+      <div class="brand-accent-bar"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <!-- Brand -->
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="6" y="2" width="12" height="20" rx="3" />
-              <path d="M11 18h2" />
-              <path d="M10 5h4" />
-            </svg>
+        <!-- Official Brand Logo -->
+        <button type="button" onclick="switchTab('store')" class="flex items-center gap-2.5 min-w-0 text-right cursor-pointer">
+          <div class="w-11 h-11 rounded-xl logo-emblem p-0.5 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="./assets/logo-mark.png" alt="شعار جبارة فون" class="w-full h-full object-contain" />
           </div>
           <div class="min-w-0">
-            <h1 class="text-base sm:text-lg font-bold tracking-tight truncate leading-tight" id="brand-name-display">جباره فون</h1>
-            <p class="text-xs text-[var(--muted-foreground)] truncate leading-tight" id="brand-tagline-display">هواتف ذكية · إكسسوارات · صيانة فورية</p>
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate leading-tight" id="brand-name-display">جبارة فون</h1>
+            <p class="text-xs text-[var(--muted-foreground)] truncate leading-tight" id="brand-tagline-display">GOBARA phone · كوستي السوق الكبير</p>
           </div>
-        </div>
+        </button>
 
-        <!-- Header Actions -->
+        <!-- Actions -->
         <div class="flex items-center gap-2 shrink-0">
           <button
             id="currency-toggle-btn"
             type="button"
             onclick="toggleCurrency()"
-            class="px-2.5 h-9 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer tabular-nums"
+            class="px-2.5 h-9 rounded-lg border border-[var(--border)] bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer tabular-nums"
             title="تبديل العملة"
           >ج.س</button>
 
@@ -67,7 +63,7 @@
             onclick="openSettingsModal()"
             class="w-9 h-9 rounded-lg border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:bg-[var(--secondary)] flex items-center justify-center transition cursor-pointer"
             aria-label="إعدادات المحل"
-            title="إعدادات المحل"
+            title="إعدادات المحل والروابط"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3" />
@@ -79,7 +75,7 @@
             id="cart-open-btn"
             type="button"
             onclick="openCart()"
-            class="relative px-3 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold flex items-center gap-2 hover:opacity-90 transition cursor-pointer"
+            class="relative px-3 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center gap-2 hover:opacity-90 transition cursor-pointer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="9" cy="21" r="1" />
@@ -87,7 +83,7 @@
               <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
             </svg>
             <span class="hidden sm:inline">السلة</span>
-            <span id="cart-badge" class="min-w-5 h-5 px-1 rounded-full bg-[var(--background)] text-[var(--foreground)] text-xs font-bold flex items-center justify-center tabular-nums">0</span>
+            <span id="cart-badge" class="min-w-5 h-5 px-1 rounded-full bg-white text-[#0b4f54] text-xs font-extrabold flex items-center justify-center tabular-nums">0</span>
           </button>
         </div>
       </div>
@@ -105,8 +101,11 @@
           <span>المخزون</span>
         </button>
         <button id="tab-invoices" type="button" onclick="switchTab('invoices')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition cursor-pointer flex items-center gap-2">
-          <span>المبيعات والفواتير</span>
+          <span>الفواتير</span>
           <span id="invoices-count-pill" class="text-xs px-1.5 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">0</span>
+        </button>
+        <button id="tab-contact" type="button" onclick="switchTab('contact')" class="nav-tab whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 transition cursor-pointer flex items-center gap-2">
+          <span>عن المحل والتواصل</span>
         </button>
       </nav>
     </header>
@@ -115,7 +114,58 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
       <!-- STORE VIEW -->
       <section id="view-store" class="space-y-5 animate-in">
-        <!-- Compact Search & Filter Bar -->
+        <!-- Elegant Hero Banner with Official Logo & Real Shop/Owner Photo -->
+        <div class="brand-hero rounded-3xl p-5 sm:p-6">
+          <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-5">
+            <!-- Brand Copy & Quick Actions -->
+            <div class="flex-1 min-w-0 space-y-3 text-right w-full">
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-lg shrink-0 flex items-center justify-center">
+                  <img src="./assets/logo-mark.png" alt="شعار جبارة فون" class="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">جبارة فون — GOBARA phone</h2>
+                  <p class="text-xs sm:text-sm" style="color:rgba(255,255,255,0.86);" id="hero-address-line">كوستي السوق الكبير · ثقة وجودة وأسعار منافسة</p>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm leading-relaxed" style="color:rgba(255,255,255,0.88);">
+                أحدث هواتف <strong>سامسونج، هواوي، ريلمي، وهونر</strong> (إصدارات 2024 – 2026) أصلية بضمان حقيقي، مع قسم صيانة فورية وإكسسوارات أصلية داخل المحل.
+              </p>
+
+              <!-- Quick Connect Buttons -->
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <a id="hero-call-link" href="tel:0912703131" class="hero-action-gold px-3.5 h-9 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span class="tabular-nums" id="hero-phone-text">0912703131</span>
+                </a>
+                <a id="hero-wa-link" href="https://wa.me/249912703131" target="_blank" rel="noopener" class="hero-action-wa px-3.5 h-9 rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer">
+                  <span>واتساب</span>
+                </a>
+                <a id="hero-map-link" href="https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B3%D8%AA%D9%8A+%D8%A7%D9%84%D8%B3%D9%88%D9%82+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86" target="_blank" rel="noopener" class="hero-action-btn px-3 h-9 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>موقعنا</span>
+                </a>
+                <button type="button" onclick="openSocialLink('facebook')" class="hero-action-btn px-3 h-9 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <span>فيسبوك</span>
+                </button>
+                <button type="button" onclick="openSocialLink('tiktok')" class="hero-action-btn px-3 h-9 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                  <span>تيك توك</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Real Shop & Owner Photo Frame -->
+            <button type="button" onclick="switchTab('contact')" class="hero-photo-frame w-44 h-56 sm:w-48 sm:h-64 shrink-0 relative cursor-pointer" title="عرض تفاصيل المحل والتواصل">
+              <img src="./assets/shop-owner.jpg" alt="محل جبارة فون في كوستي السوق الكبير" class="w-full h-full object-cover object-center" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Brand Filter Chips -->
+        <div id="brand-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Search & Filter Bar -->
         <div class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1 min-w-0">
             <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,19 +175,22 @@
             <input
               id="store-search"
               type="search"
-              placeholder="ابحث عن هاتف، موديل، سعة، أو إكسسوار..."
+              placeholder="ابحث عن سامسونج، هواوي، ريلمي، هونر، موديل أو سعة..."
               oninput="renderStore()"
               class="w-full h-11 pr-10 pl-4 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm focus:outline-none focus:border-[var(--primary)]"
             />
           </div>
           <div class="flex items-center gap-2">
             <select
-              id="store-brand-filter"
+              id="store-year-filter"
               onchange="renderStore()"
-              aria-label="تصفية حسب الماركة"
+              aria-label="تصفية حسب سنة الإصدار"
               class="h-11 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)] cursor-pointer flex-1 sm:flex-none"
             >
-              <option value="all">كل الماركات</option>
+              <option value="all">كل السنوات</option>
+              <option value="2026">إصدار 2026</option>
+              <option value="2025">إصدار 2025</option>
+              <option value="2024">إصدار 2024</option>
             </select>
             <select
               id="store-sort"
@@ -145,7 +198,7 @@
               aria-label="ترتيب المنتجات"
               class="h-11 px-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-sm focus:outline-none focus:border-[var(--primary)] cursor-pointer flex-1 sm:flex-none"
             >
-              <option value="featured">الأحدث</option>
+              <option value="newest">الأحدث إصداراً</option>
               <option value="price-asc">السعر: الأقل</option>
               <option value="price-desc">السعر: الأعلى</option>
               <option value="stock-desc">الأكثر توفراً</option>
@@ -168,7 +221,7 @@
         <!-- Empty State -->
         <div id="store-empty" class="hidden py-14 text-center bg-[var(--card)] border border-[var(--border)] rounded-2xl">
           <p class="text-sm font-semibold mb-1">لا توجد منتجات مطابقة لبحثك</p>
-          <p class="text-xs text-[var(--muted-foreground)] mb-4">جرّب تعديل كلمة البحث أو اختيار قسم آخر</p>
+          <p class="text-xs text-[var(--muted-foreground)] mb-4">جرّب تعديل كلمة البحث أو اختيار ماركة أو سنة أخرى</p>
           <button type="button" onclick="resetStoreFilters()" class="px-4 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">عرض جميع المنتجات</button>
         </div>
       </section>
@@ -184,16 +237,12 @@
             id="new-repair-btn"
             type="button"
             onclick="openRepairModal()"
-            class="h-10 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer shrink-0"
-          >
-            <span>+ استلام جهاز جديد</span>
-          </button>
+            class="h-10 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold flex items-center justify-center gap-2 hover:opacity-90 transition cursor-pointer shrink-0"
+          >+ استلام جهاز جديد</button>
         </div>
 
-        <!-- Repair Status Summary -->
         <div id="repair-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Search & Filter -->
         <div class="flex flex-col sm:flex-row gap-3">
           <input
             id="repair-search"
@@ -215,7 +264,6 @@
           </select>
         </div>
 
-        <!-- Repair List -->
         <div id="repairs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         <div id="repairs-empty" class="hidden py-12 text-center bg-[var(--card)] border border-[var(--border)] rounded-2xl">
           <p class="text-sm font-semibold mb-1">لا توجد طلبات صيانة مطابقة</p>
@@ -230,25 +278,23 @@
             <h2 class="text-lg font-bold">إدارة المخزون والأسعار</h2>
             <p class="text-xs text-[var(--muted-foreground)]">أضف منتجات جديدة أو عدّل الأسعار والكميات المتوفرة</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <button
               type="button"
               onclick="resetDemoData()"
               class="h-10 px-3.5 rounded-xl border border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)] text-xs font-semibold cursor-pointer"
-            >استعادة البيانات الافتراضية</button>
+            >استعادة الكتالوج الحديث</button>
             <button
               id="new-product-btn"
               type="button"
               onclick="openProductModal()"
-              class="h-10 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition cursor-pointer shrink-0"
+              class="h-10 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer shrink-0"
             >+ إضافة منتج</button>
           </div>
         </div>
 
-        <!-- Inventory KPIs -->
         <div id="inventory-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Search -->
         <input
           id="inventory-search"
           type="search"
@@ -257,15 +303,14 @@
           class="w-full h-10 px-3.5 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] text-sm focus:outline-none focus:border-[var(--primary)]"
         />
 
-        <!-- Inventory Table (responsive wrapper) -->
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-right border-collapse min-w-[680px]">
               <thead>
                 <tr class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)] bg-[var(--content)]">
                   <th class="py-3 px-4 font-semibold">المنتج</th>
+                  <th class="py-3 px-3 font-semibold">السنة</th>
                   <th class="py-3 px-3 font-semibold">القسم</th>
-                  <th class="py-3 px-3 font-semibold">الحالة</th>
                   <th class="py-3 px-3 font-semibold">السعر (ج.س)</th>
                   <th class="py-3 px-3 font-semibold">الكمية</th>
                   <th class="py-3 px-4 font-semibold text-left">إجراءات</th>
@@ -282,7 +327,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-lg font-bold">سجل المبيعات والفواتير</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">جميع الفواتير الصادرة من نقطة البيع مع إمكانية الطباعة أو النسخ لواتساب</p>
+            <p class="text-xs text-[var(--muted-foreground)]">جميع الفواتير الصادرة مع شعار جبارة فون وإمكانية الطباعة أو النسخ لواتساب</p>
           </div>
           <select
             id="invoice-payment-filter"
@@ -303,12 +348,81 @@
           <p class="text-xs text-[var(--muted-foreground)]">أضف منتجات إلى السلة من تبويب المتجر ثم أتمم عملية البيع</p>
         </div>
       </section>
+
+      <!-- ABOUT, MAP & SOCIAL CONTACT VIEW -->
+      <section id="view-contact" class="hidden space-y-5 animate-in">
+        <!-- Showcase Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col md:flex-row items-center gap-6">
+            <div class="hero-photo-frame w-44 h-56 md:w-56 md:h-72 shrink-0">
+              <img src="./assets/shop-owner.jpg" alt="صورة محل جبارة فون وصاحب المحل" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="flex-1 min-w-0 space-y-4 w-full">
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-2xl logo-emblem p-1.5 shrink-0 flex items-center justify-center">
+                  <img src="./assets/logo.png" alt="الشعار الرسمي لمحل جبارة فون" class="w-full h-full object-contain" />
+                </div>
+                <div class="min-w-0">
+                  <h2 class="text-xl sm:text-2xl font-extrabold leading-tight">محل جبارة فون</h2>
+                  <p class="text-xs sm:text-sm font-semibold text-[var(--primary)]">GOBARA phone</p>
+                  <p class="text-xs text-[var(--muted-foreground)] mt-1" id="contact-address-display">كوستي السوق الكبير — ولاية النيل الأبيض، السودان</p>
+                </div>
+              </div>
+              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                نرحب بكم في محل <strong>جبارة فون</strong> بكوستي السوق الكبير. نوفر لكم أحدث إصدارات الهواتف الذكية الأصلية من <strong>سامسونج وهواوي وريلمي وهونر وآبل وشاومي</strong>، مع إكسسوارات أصلية وصيانة فورية مضمونة وفحص شامل قبل التسليم.
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-full gold-badge font-semibold">أجهزة أصلية مضمونة</span>
+                <span class="px-3 py-1.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">صيانة فورية متخصصة</span>
+                <span class="px-3 py-1.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold" id="contact-hours-display">يومياً: 9 صباحاً – 9 مساءً</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social & Contact Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="social-cards-grid"></div>
+
+        <!-- Map Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold">موقعنا على الخريطة</h3>
+              <p class="text-xs text-[var(--muted-foreground)]" id="map-subtitle">كوستي السوق الكبير — ولاية النيل الأبيض، السودان</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <a id="open-google-maps-btn" href="https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B3%D8%AA%D9%8A+%D8%A7%D9%84%D8%B3%D9%88%D9%82+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86" target="_blank" rel="noopener" class="h-9 px-4 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 cursor-pointer">
+                <span>فتح في خرائط Google</span>
+              </a>
+              <button type="button" onclick="openSettingsModal('sf-maps')" class="h-9 px-3 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">تحديد الموقع الدقيق</button>
+            </div>
+          </div>
+          <div class="map-preview-frame">
+            <iframe
+              id="osm-map-frame"
+              title="خريطة موقع جبارة فون — كوستي السوق الكبير"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=32.648%2C13.150%2C32.680%2C13.176&layer=mapnik&marker=13.1629%2C32.6635"
+              style="width:100%;height:260px;border:0;display:block;"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            ملاحظة: تعرض الخريطة موقع <strong>كوستي السوق الكبير</strong>. يمكنك وضع رابط الموقع الجغرافي الدقيق (Pin) ورابطي <strong>فيسبوك</strong> و<strong>تيك توك</strong> من زر <strong>الإعدادات</strong> أعلى الشاشة.
+          </p>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-[var(--border)] bg-[var(--card)] py-4 mt-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-        <span id="footer-info">محل جباره فون — جميع البيانات محفوظة محلياً على هذا الجهاز</span>
+    <footer class="border-t border-[var(--border)] bg-[var(--card)] py-5 mt-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg logo-emblem p-0.5 overflow-hidden shrink-0">
+            <img src="./assets/logo-mark.png" alt="جبارة فون" class="w-full h-full object-contain" />
+          </div>
+          <span id="footer-info">محل جبارة فون — كوستي السوق الكبير</span>
+        </div>
         <span id="footer-contact" class="tabular-nums"></span>
       </div>
     </footer>
@@ -377,11 +491,15 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="space-y-1 text-xs font-semibold sm:col-span-2">
           <span>اسم المنتج</span>
-          <input id="pf-name" required type="text" placeholder="مثال: iPhone 15 Pro Max" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="pf-name" required type="text" placeholder="مثال: Samsung Galaxy S25 Ultra" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold">
           <span>الماركة</span>
-          <input id="pf-brand" required type="text" placeholder="آبل / سامسونج / شاومي" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="pf-brand" required type="text" placeholder="سامسونج / هواوي / ريلمي / هونر" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+        </label>
+        <label class="space-y-1 text-xs font-semibold">
+          <span>سنة الإصدار</span>
+          <input id="pf-year" type="number" min="2018" max="2030" placeholder="2025" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold">
           <span>القسم</span>
@@ -393,14 +511,6 @@
           </select>
         </label>
         <label class="space-y-1 text-xs font-semibold">
-          <span>السعر (ج.س)</span>
-          <input id="pf-price" required type="number" min="1" step="any" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
-        </label>
-        <label class="space-y-1 text-xs font-semibold">
-          <span>الكمية المتوفرة</span>
-          <input id="pf-stock" required type="number" min="0" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
-        </label>
-        <label class="space-y-1 text-xs font-semibold">
           <span>الحالة</span>
           <select id="pf-condition" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal cursor-pointer">
             <option value="جديد">جديد</option>
@@ -409,41 +519,52 @@
           </select>
         </label>
         <label class="space-y-1 text-xs font-semibold">
+          <span>السعر (ج.س)</span>
+          <input id="pf-price" required type="number" min="1" step="any" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
+        </label>
+        <label class="space-y-1 text-xs font-semibold">
+          <span>الكمية المتوفرة</span>
+          <input id="pf-stock" required type="number" min="0" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
+        </label>
+        <label class="space-y-1 text-xs font-semibold">
           <span>الضمان</span>
-          <input id="pf-warranty" type="text" placeholder="مثال: 6 أشهر" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="pf-warranty" type="text" placeholder="مثال: سنة كاملة" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold">
-          <span>السعة / المواصفة المختصرة</span>
-          <input id="pf-storage" type="text" placeholder="مثال: 256GB / 8GB RAM" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <span>السعة / الذاكرة</span>
+          <input id="pf-storage" type="text" placeholder="مثال: 256GB / 12GB RAM" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold">
-          <span>لون الجهاز / القطعة</span>
-          <input id="pf-color-name" type="text" placeholder="مثال: تيتانيوم طبيعي" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <span>لون الجهاز</span>
+          <input id="pf-color-name" type="text" placeholder="مثال: تيتانيوم زمردي" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold">
           <span>درجة اللون المرئي</span>
           <select id="pf-tone" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal cursor-pointer">
+            <option value="emerald">زمردي / جبارة</option>
             <option value="slate">تيتانيوم / رمادي</option>
             <option value="obsidian">أسود فحمي</option>
             <option value="ocean">أزرق عميق</option>
-            <option value="sage">أخضر زيتوني</option>
             <option value="sand">ذهبي رملي</option>
             <option value="plum">عنابي / بنفسجي هادئ</option>
           </select>
         </label>
-        <label class="space-y-1 text-xs font-semibold">
-          <span>نوع الرسم التوضيحي</span>
+        <label class="space-y-1 text-xs font-semibold sm:col-span-2">
+          <span>شكل الجهاز التوضيحي</span>
           <select id="pf-icon" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal cursor-pointer">
+            <option value="phone-ultra">تصميم سامسونج Ultra / رائد</option>
+            <option value="phone-huawei">تصميم هواوي Pura / Mate</option>
+            <option value="phone-realme">تصميم ريلمي / دائرة كاميرات</option>
             <option value="phone-pro">هاتف بثلاث كاميرات</option>
             <option value="phone-std">هاتف بكاميرتين</option>
             <option value="earbuds">سماعات لاسلكية</option>
-            <option value="charger">شاحن / كابل</option>
+            <option value="charger">شاحن / باور بانك</option>
             <option value="case">جراب / حماية</option>
           </select>
         </label>
         <label class="space-y-1 text-xs font-semibold sm:col-span-2">
-          <span>وصف ومواصفات إضافية</span>
-          <textarea id="pf-specs" rows="2" placeholder="الشاشة، البطارية، الكاميرا، الملحقات داخل العلبة..." class="w-full p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]"></textarea>
+          <span>المواصفات التفصيلية</span>
+          <textarea id="pf-specs" rows="2" placeholder="الشاشة، المعالج، الكاميرا، البطارية، سرعة الشحن..." class="w-full p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]"></textarea>
         </label>
       </div>
       <div class="flex gap-2 pt-2">
@@ -472,7 +593,7 @@
         </label>
         <label class="space-y-1 text-xs font-semibold sm:col-span-2">
           <span>نوع الجهاز والموديل</span>
-          <input id="rf-device" required type="text" placeholder="مثال: Samsung Galaxy A54" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="rf-device" required type="text" placeholder="مثال: Samsung Galaxy A56" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="space-y-1 text-xs font-semibold sm:col-span-2">
           <span>وصف العطل</span>
@@ -503,11 +624,11 @@
     </form>
   </div>
 
-  <!-- SETTINGS MODAL -->
+  <!-- SETTINGS MODAL (Includes Map, Facebook & TikTok URLs) -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50" onclick="if(event.target===this) closeModal('settings-modal')">
-    <form onsubmit="saveSettings(event)" class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl p-5 sm:p-6 space-y-4 animate-in">
+    <form onsubmit="saveSettings(event)" class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl max-h-[92vh] overflow-y-auto p-5 sm:p-6 space-y-4 animate-in">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">إعدادات محل جباره فون</h3>
+        <h3 class="text-base font-bold">إعدادات محل جبارة فون</h3>
         <button type="button" onclick="closeModal('settings-modal')" class="w-8 h-8 rounded-lg hover:bg-[var(--secondary)] text-lg cursor-pointer">×</button>
       </div>
       <div class="space-y-3">
@@ -521,16 +642,35 @@
         </label>
         <label class="block space-y-1 text-xs font-semibold">
           <span>رقم الهاتف / واتساب</span>
-          <input id="sf-phone" type="tel" placeholder="09xxxxxxxx" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="sf-phone" type="tel" placeholder="0912703131" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="block space-y-1 text-xs font-semibold">
           <span>العنوان</span>
-          <input id="sf-address" type="text" placeholder="السوق، جوار..." class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          <input id="sf-address" type="text" placeholder="كوستي السوق الكبير" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+        </label>
+        <label class="block space-y-1 text-xs font-semibold">
+          <span>ساعات العمل</span>
+          <input id="sf-hours" type="text" placeholder="يومياً: 9 صباحاً – 9 مساءً" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
         </label>
         <label class="block space-y-1 text-xs font-semibold">
           <span>سعر الصرف (1 دولار = كم جنيه سوداني؟)</span>
           <input id="sf-rate" required type="number" min="1" step="any" class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal tabular-nums focus:outline-none focus:border-[var(--primary)]" />
         </label>
+        <div class="border-t border-[var(--card-border)] pt-3 space-y-3">
+          <p class="text-xs font-bold text-[var(--primary)]">روابط الخريطة والتواصل الاجتماعي</p>
+          <label class="block space-y-1 text-xs font-semibold">
+            <span>رابط موقع المحل (Google Maps)</span>
+            <input id="sf-maps" type="url" placeholder="https://maps.app.goo.gl/..." class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-xs font-semibold">
+            <span>رابط صفحة فيسبوك</span>
+            <input id="sf-facebook" type="url" placeholder="https://facebook.com/..." class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+          <label class="block space-y-1 text-xs font-semibold">
+            <span>رابط حساب تيك توك</span>
+            <input id="sf-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full h-10 px-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm font-normal focus:outline-none focus:border-[var(--primary)]" />
+          </label>
+        </div>
       </div>
       <div class="flex gap-2 pt-2">
         <button type="submit" class="flex-1 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer">حفظ الإعدادات</button>
@@ -561,17 +701,17 @@
   <div id="install-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50" onclick="if(event.target===this) closeModal('install-modal')">
     <div class="w-full sm:max-w-md bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl p-5 sm:p-6 space-y-4 animate-in">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">تثبيت تطبيق جباره فون</h3>
+        <h3 class="text-base font-bold">تثبيت تطبيق جبارة فون</h3>
         <button type="button" onclick="closeModal('install-modal')" class="w-8 h-8 rounded-lg hover:bg-[var(--secondary)] text-lg cursor-pointer" aria-label="إغلاق">×</button>
       </div>
       <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-        يمكنك تثبيت تطبيق <strong>جباره فون</strong> على شاشة هاتفك الرئيسية ليعمل كتطبيق كامل وبدون الحاجة للإنترنت بعد أول فتح.
+        ثبّت تطبيق <strong>جبارة فون</strong> على شاشة هاتفك الرئيسية ليظهر بشعاره الرسمي ويعمل بسرعة وبدون إنترنت بعد أول فتح.
       </p>
       <div class="space-y-3 text-xs">
         <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-1.5">
           <div class="font-bold text-[var(--foreground)]">أندرويد (Google Chrome)</div>
           <ol class="list-decimal pr-4 space-y-1 text-[var(--muted-foreground)]">
-            <li>افتح رابط النسخة المستضافة (HTTPS) في متصفح Chrome.</li>
+            <li>افتح رابط التطبيق في متصفح Chrome.</li>
             <li>اضغط قائمة النقاط الثلاث (⋮) أعلى الشاشة.</li>
             <li>اختر <strong>تثبيت التطبيق</strong> أو <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
           </ol>
@@ -581,7 +721,7 @@
           <ol class="list-decimal pr-4 space-y-1 text-[var(--muted-foreground)]">
             <li>افتح رابط التطبيق في متصفح Safari.</li>
             <li>اضغط زر المشاركة (Share) أسفل الشاشة.</li>
-            <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.</li>
+            <li>اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
           </ol>
         </div>
       </div>
@@ -594,14 +734,18 @@
 
   <script>
     const STORAGE_KEY = 'jabara_phone_app_v1';
+    const CATALOG_VERSION = 2;
+    const DEFAULT_MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=%D9%83%D9%88%D8%B3%D8%AA%D9%8A+%D8%A7%D9%84%D8%B3%D9%88%D9%82+%D8%A7%D9%84%D9%83%D8%A8%D9%8A%D8%B1+%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86';
 
     const CATEGORIES = [
       { id: 'all', label: 'الكل' },
-      { id: 'smartphones', label: 'هواتف ذكية' },
+      { id: 'smartphones', label: 'هواتف حديثة' },
       { id: 'used', label: 'مستعمل مضمون' },
       { id: 'accessories', label: 'إكسسوارات' },
       { id: 'chargers', label: 'شواحن وكوابل' }
     ];
+
+    const QUICK_BRANDS = ['الكل', 'سامسونج', 'هواوي', 'ريلمي', 'هونر', 'آبل', 'شاومي', 'إنفينيكس'];
 
     const REPAIR_STATUSES = {
       received: { label: 'قيد الفحص', tone: 'text-[var(--warning)] border-[var(--warning)]' },
@@ -611,111 +755,281 @@
     };
 
     const TONE_PALETTES = {
-      slate: { body: '#4b5563', rim: '#6b7280', screen: '#1f2937', glow: '#9ca3af' },
-      obsidian: { body: '#1f242d', rim: '#374151', screen: '#0f172a', glow: '#64748b' },
-      ocean: { body: '#1e3a5f', rim: '#2f5a8a', screen: '#11223a', glow: '#60a5fa' },
-      sage: { body: '#364d3e', rim: '#4f6d58', screen: '#1d2d23', glow: '#86a789' },
-      sand: { body: '#8f7b62', rim: '#b39e82', screen: '#3b3328', glow: '#d6c6af' },
-      plum: { body: '#4c3852', rim: '#6b5173', screen: '#271b2b', glow: '#a78bfa' }
+      emerald: { body: '#0e4c4a', rim: '#1d816f', screen: '#072a2a', glow: '#5eead4' },
+      slate: { body: '#475569', rim: '#64748b', screen: '#1e293b', glow: '#cbd5e1' },
+      obsidian: { body: '#1c222b', rim: '#374151', screen: '#0d1117', glow: '#94a3b8' },
+      ocean: { body: '#1c3d5e', rim: '#2d6194', screen: '#0e2236', glow: '#7dd3fc' },
+      sand: { body: '#8f7248', rim: '#c69334', screen: '#382c1b', glow: '#f3d89c' },
+      plum: { body: '#4a304d', rim: '#744c79', screen: '#261728', glow: '#d8b4fe' }
     };
 
     const DEFAULT_DATA = {
+      catalogVersion: CATALOG_VERSION,
       settings: {
-        name: 'جباره فون',
-        tagline: 'هواتف ذكية · إكسسوارات · صيانة فورية',
+        name: 'جبارة فون',
+        tagline: 'GOBARA phone · كوستي السوق الكبير',
         phone: '0912703131',
-        address: 'كوستي السوق الكبير',
+        address: 'كوستي السوق الكبير — ولاية النيل الأبيض، السودان',
+        hours: 'يومياً: 9 صباحاً – 9 مساءً',
         rate: 2500,
-        currency: 'SDG'
+        currency: 'SDG',
+        mapsUrl: DEFAULT_MAPS_URL,
+        facebookUrl: '',
+        tiktokUrl: ''
       },
       products: [
+        // ——— SAMSUNG 2024–2026 ———
         {
-          id: 'p1', name: 'Samsung Galaxy A55 5G', brand: 'سامسونج', category: 'smartphones',
-          priceSDG: 1150000, stock: 6, condition: 'جديد', warranty: 'سنة كاملة',
-          storage: '256GB / 8GB RAM', colorName: 'أزرق ثلجي', tone: 'ocean', icon: 'phone-pro',
-          specs: 'شاشة Super AMOLED مقاس 6.6 بوصة بتردد 120Hz، بطارية 5000mAh، مقاومة للماء IP67، كاميرا 50MP.'
+          id: 's26u', name: 'Samsung Galaxy S26 Ultra', brand: 'سامسونج', category: 'smartphones', year: 2026,
+          priceSDG: 3550000, stock: 2, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 12GB RAM', colorName: 'تيتانيوم أسود', tone: 'obsidian', icon: 'phone-ultra',
+          specs: 'أحدث رائد من سامسونج 2026، شاشة Dynamic AMOLED 2X بتردد 120Hz، قلم S-Pen مدمج، كاميرا احترافية 200MP وميزات Galaxy AI.'
         },
         {
-          id: 'p2', name: 'iPhone 15 Pro Max', brand: 'آبل', category: 'smartphones',
+          id: 's25u', name: 'Samsung Galaxy S25 Ultra', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 3150000, stock: 3, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'تيتانيوم فضي', tone: 'slate', icon: 'phone-ultra',
+          specs: 'معالج Snapdragon 8 Elite، إطار تيتانيوم بحواف مريحة، كاميرا 200MP + تقريب بصري مزدوج، بطارية 5000mAh وقلم S-Pen.'
+        },
+        {
+          id: 's25', name: 'Samsung Galaxy S25 5G', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 2100000, stock: 4, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'أزرق بحري', tone: 'ocean', icon: 'phone-ultra',
+          specs: 'تصميم خفيف وأنيق، شاشة AMOLED 6.2 بوصة 120Hz، معالج رائد Snapdragon 8 Elite وأداء ممتاز للتصوير.'
+        },
+        {
+          id: 'zfold7', name: 'Samsung Galaxy Z Fold7', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 4350000, stock: 1, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 12GB RAM', colorName: 'رمادي ليلي', tone: 'slate', icon: 'phone-ultra',
+          specs: 'هاتف قابل للطي فائق النحافة بشاشة داخلية واسعة للمهام الاحترافية والتصفح ومشاهدة المحتوى.'
+        },
+        {
+          id: 'a57', name: 'Samsung Galaxy A57 5G', brand: 'سامسونج', category: 'smartphones', year: 2026,
+          priceSDG: 1320000, stock: 5, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'زمردي أنيق', tone: 'emerald', icon: 'phone-ultra',
+          specs: 'إصدار 2026 الجديد من الفئة المتوسطة، شاشة Super AMOLED 120Hz، مقاومة للماء والغبار IP67، بطارية 5000mAh وشحن سريع.'
+        },
+        {
+          id: 'a56', name: 'Samsung Galaxy A56 5G', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 1180000, stock: 7, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'جرافيت', tone: 'obsidian', icon: 'phone-ultra',
+          specs: 'شاشة 6.7 بوصة Super AMOLED 120Hz، كاميرا 50MP OIS، شحن سريع 45W، دعم تحديثات أمنية طويلة وميزات ذكاء اصطناعي.'
+        },
+        {
+          id: 'a36', name: 'Samsung Galaxy A36 5G', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 920000, stock: 8, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'أبيض لافندر', tone: 'plum', icon: 'phone-ultra',
+          specs: 'أداء متوازن بشاشة AMOLED 120Hz، كاميرا 50MP ثابتة بصرياً، بطارية 5000mAh ومقاومة ماء IP67.'
+        },
+        {
+          id: 'a26', name: 'Samsung Galaxy A26 5G', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 710000, stock: 9, condition: 'جديد', warranty: '6 أشهر',
+          storage: '128GB / 6GB RAM', colorName: 'أخضر هادئ', tone: 'emerald', icon: 'phone-ultra',
+          specs: 'قيمة ممتازة من سامسونج 2025، شاشة Super AMOLED 120Hz، كاميرا 50MP وبطارية قوية تدوم طوال اليوم.'
+        },
+        {
+          id: 'a16', name: 'Samsung Galaxy A16', brand: 'سامسونج', category: 'smartphones', year: 2025,
+          priceSDG: 515000, stock: 10, condition: 'جديد', warranty: '6 أشهر',
+          storage: '128GB / 6GB RAM', colorName: 'أزرق داكن', tone: 'ocean', icon: 'phone-ultra',
+          specs: 'شاشة Super AMOLED مقاس 6.7 بوصة، بطارية 5000mAh وتحديثات نظام طويلة من سامسونج.'
+        },
+        {
+          id: 's24u', name: 'Samsung Galaxy S24 Ultra', brand: 'سامسونج', category: 'smartphones', year: 2024,
+          priceSDG: 2680000, stock: 3, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'تيتانيوم رملي', tone: 'sand', icon: 'phone-ultra',
+          specs: 'أيقونة 2024 بهيكل تيتانيوم، شاشة مسطحة ضد الانعكاس، قلم S-Pen، زوم بصري 5x وأداء مذهل.'
+        },
+        {
+          id: 's24fe', name: 'Samsung Galaxy S24 FE', brand: 'سامسونج', category: 'smartphones', year: 2024,
+          priceSDG: 1650000, stock: 4, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'أزرق جليدي', tone: 'ocean', icon: 'phone-ultra',
+          specs: 'مواصفات الفئة الرائدة بسعر مناسب، شاشة 6.7 بوصة Dynamic AMOLED 2X وميزات Galaxy AI.'
+        },
+        {
+          id: 'a55', name: 'Samsung Galaxy A55 5G', brand: 'سامسونج', category: 'smartphones', year: 2024,
+          priceSDG: 1040000, stock: 6, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'أزرق ثلجي', tone: 'ocean', icon: 'phone-ultra',
+          specs: 'إطار معدني فاخر، شاشة Super AMOLED 120Hz، مقاومة ماء IP67 وبطارية 5000mAh.'
+        },
+
+        // ——— HUAWEI 2024–2026 ———
+        {
+          id: 'hw_mate80pm', name: 'Huawei Mate 80 Pro Max', brand: 'هواوي', category: 'smartphones', year: 2025,
+          priceSDG: 3250000, stock: 2, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 16GB RAM', colorName: 'ذهبي فاخر', tone: 'sand', icon: 'phone-huawei',
+          specs: 'أقوى هواتف هواوي من سلسلة Mate، شاشة 6.9 بوصة OLED عالية الدقة، تصوير احترافي وبطارية ضخمة وشحن فائق السرعة.'
+        },
+        {
+          id: 'hw_pura80u', name: 'Huawei Pura 80 Ultra', brand: 'هواوي', category: 'smartphones', year: 2025,
+          priceSDG: 3050000, stock: 2, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 16GB RAM', colorName: 'أخضر زمردي', tone: 'emerald', icon: 'phone-huawei',
+          specs: 'ملك التصوير بمستشعر رئيسي 1 بوصة، عدسة تقريب متقدمة، تصميم مثلث أيقوني وشاشة LTPO OLED.'
+        },
+        {
+          id: 'hw_pura80', name: 'Huawei Pura 80', brand: 'هواوي', category: 'smartphones', year: 2025,
+          priceSDG: 2150000, stock: 4, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'أسود ليلي', tone: 'obsidian', icon: 'phone-huawei',
+          specs: 'شاشة 6.6 بوصة OLED مذهلة، كاميرات XMAGE الاحترافية وتصميم فائق الأناقة بمقاومة ماء عالية.'
+        },
+        {
+          id: 'hw_mate70air', name: 'Huawei Mate 70 Air', brand: 'هواوي', category: 'smartphones', year: 2025,
+          priceSDG: 2290000, stock: 3, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'فضي معدني', tone: 'slate', icon: 'phone-huawei',
+          specs: 'شاشة عملاقة 7.0 بوصة OLED بتصميم رفيع جداً ومريح باليد، بطارية قوية وشحن سريع من هواوي.'
+        },
+        {
+          id: 'hw_nova14', name: 'Huawei Nova 14', brand: 'هواوي', category: 'smartphones', year: 2025,
+          priceSDG: 1290000, stock: 6, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'أزرق سماوي', tone: 'ocean', icon: 'phone-huawei',
+          specs: 'شاشة 6.7 بوصة OLED 120Hz، ثلاث كاميرات خلفية (50MP+12MP+8MP)، بطارية 5500mAh وشحن فائق السرعة.'
+        },
+        {
+          id: 'hw_pura70p', name: 'Huawei Pura 70 Pro', brand: 'هواوي', category: 'smartphones', year: 2024,
+          priceSDG: 1980000, stock: 3, condition: 'جديد', warranty: '6 أشهر',
+          storage: '512GB / 12GB RAM', colorName: 'عنابي ملكي', tone: 'plum', icon: 'phone-huawei',
+          specs: 'إصدار 2024 المميز بكاميرا ماكرو تيليفوتو، زجاج Kunlun مقاوم للكسر وشحن سريع 100W.'
+        },
+        {
+          id: 'hw_nova13p', name: 'Huawei Nova 13 Pro', brand: 'هواوي', category: 'smartphones', year: 2024,
+          priceSDG: 1240000, stock: 4, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 12GB RAM', colorName: 'أخضر واحاتي', tone: 'emerald', icon: 'phone-huawei',
+          specs: 'متخصص السيلفي بكاميرا أمامية مزدوجة، شاشة OLED 120Hz وشحن خارق 100W Turbo.'
+        },
+        {
+          id: 'hw_nova13i', name: 'Huawei Nova 13i', brand: 'هواوي', category: 'smartphones', year: 2024,
+          priceSDG: 640000, stock: 8, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 8GB RAM', colorName: 'أسود لامع', tone: 'obsidian', icon: 'phone-huawei',
+          specs: 'كاميرا 108MP واضحة، شاشة كبيرة 6.7 بوصة، بطارية 5000mAh وشحن سريع 40W.'
+        },
+
+        // ——— REALME 2024–2026 ———
+        {
+          id: 'rm_gt8p', name: 'Realme GT 8 Pro', brand: 'ريلمي', category: 'smartphones', year: 2026,
+          priceSDG: 2150000, stock: 2, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 16GB RAM', colorName: 'زمردي تيتانيوم', tone: 'emerald', icon: 'phone-realme',
+          specs: 'وحش الأداء والألعاب 2026، شاشة 6.79 بوصة عالية الدقة 120Hz، كاميرا احترافية وشحن فائق السرعة.'
+        },
+        {
+          id: 'rm_16pp', name: 'Realme 16 Pro+ 5G', brand: 'ريلمي', category: 'smartphones', year: 2026,
+          priceSDG: 1380000, stock: 4, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'رمادي فضي', tone: 'slate', icon: 'phone-realme',
+          specs: 'أحدث سلسلة أرقام ريلمي 2026، كاميرا بيريسكوب احترافية، شاشة OLED منحنية وشاحن سريع داخل العلبة.'
+        },
+        {
+          id: 'rm_16p', name: 'Realme 16 Pro 5G', brand: 'ريلمي', category: 'smartphones', year: 2026,
+          priceSDG: 1120000, stock: 5, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 8GB RAM', colorName: 'ذهبي ماستر', tone: 'sand', icon: 'phone-realme',
+          specs: 'ذاكرة ضخمة 512GB، تصميم فاخر بلون ذهبي، معالج Dimensity قوي وبطارية تدوم يومين.'
+        },
+        {
+          id: 'rm_gt7p', name: 'Realme GT 7 Pro', brand: 'ريلمي', category: 'smartphones', year: 2025,
+          priceSDG: 1850000, stock: 3, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 12GB RAM', colorName: 'رمادي مارس', tone: 'obsidian', icon: 'phone-realme',
+          specs: 'معالج Snapdragon 8 Elite، كاميرا سوني بيريسكوب 50MP، شحن خارق 120W SuperVOOC ومقاومة ماء IP69.'
+        },
+        {
+          id: 'rm_15p', name: 'Realme 15 Pro 5G', brand: 'ريلمي', category: 'smartphones', year: 2025,
+          priceSDG: 1050000, stock: 6, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 8GB RAM', colorName: 'أخضر نعناعي', tone: 'emerald', icon: 'phone-realme',
+          specs: 'شاشة AMOLED 120Hz، بطارية كبيرة وشحن فائق السرعة وأداء تصوير ليلي ممتاز.'
+        },
+        {
+          id: 'rm_14p', name: 'Realme 14 Pro 5G', brand: 'ريلمي', category: 'smartphones', year: 2025,
+          priceSDG: 890000, stock: 7, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 8GB RAM', colorName: 'لؤلؤي أزرق', tone: 'ocean', icon: 'phone-realme',
+          specs: 'شاشة 6.77 بوصة OLED، معالج MediaTek Dimensity، بطارية عملاقة 6000mAh وكاميرا 50MP.'
+        },
+        {
+          id: 'rm_c75', name: 'Realme C75', brand: 'ريلمي', category: 'smartphones', year: 2025,
+          priceSDG: 520000, stock: 10, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 8GB RAM', colorName: 'ذهبي لامع', tone: 'sand', icon: 'phone-std',
+          specs: 'مقاومة عالية للماء والصدمات، بطارية ضخمة وشاشة كبيرة مثالية للاستخدام اليومي الشاق في السودان.'
+        },
+        {
+          id: 'rm_13pp', name: 'Realme 13 Pro+ 5G', brand: 'ريلمي', category: 'smartphones', year: 2024,
+          priceSDG: 960000, stock: 4, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 12GB RAM', colorName: 'أخضر زمردي', tone: 'emerald', icon: 'phone-realme',
+          specs: 'كاميرات سوني المزدوجة مع تقريب بيريسكوب، شاشة AMOLED منحنية وشحن سريع 80W.'
+        },
+
+        // ——— HONOR (Shop Sign Highlight!) ———
+        {
+          id: 'hn_m7p', name: 'HONOR Magic7 Pro', brand: 'هونر', category: 'smartphones', year: 2025,
+          priceSDG: 2450000, stock: 3, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '512GB / 12GB RAM', colorName: 'رمادي قمر', tone: 'slate', icon: 'phone-realme',
+          specs: 'فئة رائدة من هونر (متوفرة رسمياً لدى جبارة فون)، كاميرا 200MP بيريسكوب، شاشة تحمي العين وبطارية عملاقة.'
+        },
+        {
+          id: 'hn_x9c', name: 'HONOR X9c', brand: 'هونر', category: 'smartphones', year: 2025,
+          priceSDG: 880000, stock: 8, condition: 'جديد', warranty: 'سنة كاملة',
+          storage: '256GB / 12GB RAM', colorName: 'أخضر تيتانيوم', tone: 'emerald', icon: 'phone-realme',
+          specs: 'أقوى هاتف ضد الكسر والصدمات ببطارية مذهلة 6600mAh وشاشة AMOLED منحنية فائقة السطوع.'
+        },
+
+        // ——— Apple / Xiaomi / Infinix / Used / Accessories ———
+        {
+          id: 'p_ip15pm', name: 'iPhone 15 Pro Max', brand: 'آبل', category: 'smartphones', year: 2024,
           priceSDG: 3350000, stock: 2, condition: 'جديد', warranty: 'سنة أبل',
           storage: '256GB / eSIM', colorName: 'تيتانيوم طبيعي', tone: 'slate', icon: 'phone-pro',
-          specs: 'هيكل تيتانيوم، شريحة A17 Pro، كاميرا تقريب 5x، منفذ USB-C سريع، شاشة ProMotion.'
+          specs: 'هيكل تيتانيوم، شريحة A17 Pro، كاميرا تقريب 5x ومنفذ USB-C سريع.'
         },
         {
-          id: 'p3', name: 'Redmi Note 13 Pro', brand: 'شاومي', category: 'smartphones',
-          priceSDG: 760000, stock: 8, condition: 'جديد', warranty: '6 أشهر',
-          storage: '256GB / 8GB RAM', colorName: 'أسود ليلي', tone: 'obsidian', icon: 'phone-pro',
-          specs: 'كاميرا رئيسية 200MP، شاشة AMOLED 120Hz، شحن سريع 67W داخل العلبة، بطارية 5000mAh.'
-        },
-        {
-          id: 'p4', name: 'Infinix Hot 40i', brand: 'إنفينيكس', category: 'smartphones',
-          priceSDG: 345000, stock: 12, condition: 'جديد', warranty: '6 أشهر',
-          storage: '256GB / 8GB RAM', colorName: 'أخضر نعناعي', tone: 'sage', icon: 'phone-std',
-          specs: 'بطارية 5000mAh، كاميرا 50MP، بصمة جانبية سريعة، ممتاز للاستخدام اليومي.'
-        },
-        {
-          id: 'p5', name: 'iPhone 13 (بطارية 91%)', brand: 'آبل', category: 'used',
+          id: 'p_ip13u', name: 'iPhone 13 (بطارية 91%)', brand: 'آبل', category: 'used', year: 2024,
           priceSDG: 1380000, stock: 3, condition: 'مستعمل نظيف', warranty: 'شهرين ضمان محل',
           storage: '128GB', colorName: 'رمادي ليلي', tone: 'obsidian', icon: 'phone-std',
-          specs: 'نظافة 97%، بدون فك أو صيانة، بطارية أصلية 91%، مع كابل أصلي وواقي شاشة.'
+          specs: 'نظافة 97% بدون فك أو صيانة، بطارية أصلية 91% مع كابل أصلي وواقي شاشة.'
         },
         {
-          id: 'p6', name: 'Tecno Camon 30', brand: 'تكنو', category: 'smartphones',
-          priceSDG: 615000, stock: 5, condition: 'جديد', warranty: '6 أشهر',
-          storage: '256GB / 8GB RAM', colorName: 'رملي ذهبي', tone: 'sand', icon: 'phone-pro',
-          specs: 'شاشة AMOLED مذهلة، كاميرا سيلفي 50MP، شحن فائق 70W، تصميم أنيق.'
+          id: 'p_rn13p', name: 'Redmi Note 13 Pro', brand: 'شاومي', category: 'smartphones', year: 2024,
+          priceSDG: 760000, stock: 7, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 8GB RAM', colorName: 'أسود ليلي', tone: 'obsidian', icon: 'phone-pro',
+          specs: 'كاميرا رئيسية 200MP، شاشة AMOLED 120Hz وشاحن سريع 67W داخل العلبة.'
         },
         {
-          id: 'p7', name: 'Samsung Galaxy S22 Ultra', brand: 'سامسونج', category: 'used',
-          priceSDG: 1620000, stock: 1, condition: 'شبه جديد', warranty: 'شهرين ضمان محل',
-          storage: '256GB / 12GB RAM', colorName: 'عنابي داكن', tone: 'plum', icon: 'phone-pro',
-          specs: 'مزود بقلم S-Pen، شاشة نظيفة تماماً، كاميرا زوم 100x، حالة ممتازة.'
+          id: 'p_inf40', name: 'Infinix Hot 40i', brand: 'إنفينيكس', category: 'smartphones', year: 2024,
+          priceSDG: 345000, stock: 12, condition: 'جديد', warranty: '6 أشهر',
+          storage: '256GB / 8GB RAM', colorName: 'أخضر نعناعي', tone: 'emerald', icon: 'phone-std',
+          specs: 'بطارية 5000mAh، كاميرا 50MP وبصمة جانبية سريعة بسعر اقتصادي ممتاز.'
         },
         {
-          id: 'p8', name: 'Realme C67', brand: 'ريلمي', category: 'smartphones',
-          priceSDG: 465000, stock: 7, condition: 'جديد', warranty: '6 أشهر',
-          storage: '256GB / 8GB RAM', colorName: 'أخضر واحاتي', tone: 'sage', icon: 'phone-std',
-          specs: 'معالج Snapdragon 685، كاميرا 108MP، شحن سريع 33W، سماعات ستيريو.'
-        },
-        {
-          id: 'p9', name: 'سماعة AirPods Pro (درجة أولى)', brand: 'آبل', category: 'accessories',
+          id: 'p_airpods', name: 'سماعة AirPods Pro (درجة أولى)', brand: 'آبل', category: 'accessories', year: 2025,
           priceSDG: 95000, stock: 15, condition: 'جديد', warranty: 'أسبوعين استبدال',
           storage: 'USB-C / ANC', colorName: 'أبيض لؤلؤي', tone: 'slate', icon: 'earbuds',
-          specs: 'عزل ضوضاء فعّال، صوت نقي ومحيطي، علبة شحن سريعة، متوافقة مع جميع الأجهزة.'
+          specs: 'عزل ضوضاء فعّال وصوت نقي ومحيطي، متوافقة مع جميع الهواتف.'
         },
         {
-          id: 'p10', name: 'شاحن Anker 30W PD أصلي', brand: 'أنكر', category: 'chargers',
+          id: 'p_anker', name: 'شاحن Anker 30W PD أصلي', brand: 'أنكر', category: 'chargers', year: 2025,
           priceSDG: 72000, stock: 18, condition: 'جديد', warranty: '3 أشهر',
           storage: 'Type-C سريع', colorName: 'أسود', tone: 'obsidian', icon: 'charger',
-          specs: 'حماية ذكية من ارتفاع الحرارة وتذبذب الكهرباء، مناسب لأجهزة iPhone وSamsung.'
+          specs: 'حماية ذكية من ارتفاع الحرارة وتذبذب الكهرباء، مناسب لأجهزة iPhone وSamsung وHuawei.'
         },
         {
-          id: 'p11', name: 'باور بانك Oraimo 20000mAh', brand: 'أورايمو', category: 'chargers',
+          id: 'p_oraimo', name: 'باور بانك Oraimo 20000mAh', brand: 'أورايمو', category: 'chargers', year: 2025,
           priceSDG: 105000, stock: 9, condition: 'جديد', warranty: '3 أشهر',
           storage: '20000mAh / 22.5W', colorName: 'أسود مطفي', tone: 'slate', icon: 'charger',
           specs: 'يشحن الهاتف 4 مرات تقريباً، مخرجان USB + Type-C مع كشاف مدمج.'
         },
         {
-          id: 'p12', name: 'جراب حماية سيليكون + لاصق زجاجي', brand: 'متنوع', category: 'accessories',
+          id: 'p_case', name: 'جراب حماية سيليكون + لاصق زجاجي', brand: 'متنوع', category: 'accessories', year: 2025,
           priceSDG: 25000, stock: 26, condition: 'جديد', warranty: '—',
-          storage: 'مقاسات متعددة', colorName: 'ألوان متنوعة', tone: 'ocean', icon: 'case',
+          storage: 'مقاسات متعددة', colorName: 'ألوان متنوعة', tone: 'emerald', icon: 'case',
           specs: 'حماية قوية للحواف والكاميرا مع لاصق زجاجي أصلي ضد الخدش والكسر.'
         }
       ],
       repairs: [
         {
           id: 'R-1041', customer: 'محمد عثمان', phone: '0911223344',
-          device: 'iPhone 12 Pro', issue: 'تغيير شاشة أصلية', costSDG: 320000,
-          status: 'ready', date: '2026-12-22', notes: 'تم التركيب والاختبار — الجهاز جاهز.'
+          device: 'Samsung Galaxy A55', issue: 'تغيير شاشة أصلية', costSDG: 320000,
+          status: 'ready', date: '2026-12-22', notes: 'تم التركيب والاختبار — الجهاز جاهز للاستلام.'
         },
         {
           id: 'R-1042', customer: 'آمنة حسن', phone: '0922334455',
-          device: 'Samsung Galaxy A34', issue: 'عطل مدخل الشحن (Type-C)', costSDG: 55000,
+          device: 'Huawei Nova 13i', issue: 'عطل مدخل الشحن (Type-C)', costSDG: 55000,
           status: 'fixing', date: '2026-12-22', notes: 'جاري استبدال الفلاتة السفلية.'
         },
         {
           id: 'R-1043', customer: 'خالد إبراهيم', phone: '0998877665',
-          device: 'Redmi Note 12', issue: 'استبدال بطارية ضعيفة', costSDG: 85000,
+          device: 'Realme C75', issue: 'استبدال بطارية ضعيفة', costSDG: 85000,
           status: 'received', date: '2026-12-21', notes: 'بانتظار موافقة العميل على التكلفة.'
         }
       ],
@@ -724,10 +1038,10 @@
           id: 'INV-2026-001', date: '2026-12-22 11:20', customer: 'يوسف عبد الله',
           phone: '0915556677', payment: 'بنكك', discountSDG: 10000,
           items: [
-            { id: 'p3', name: 'Redmi Note 13 Pro', qty: 1, priceSDG: 760000 },
-            { id: 'p12', name: 'جراب حماية سيليكون + لاصق زجاجي', qty: 1, priceSDG: 25000 }
+            { id: 'a56', name: 'Samsung Galaxy A56 5G', qty: 1, priceSDG: 1180000 },
+            { id: 'p_case', name: 'جراب حماية سيليكون + لاصق زجاجي', qty: 1, priceSDG: 25000 }
           ],
-          subtotalSDG: 785000, totalSDG: 775000
+          subtotalSDG: 1205000, totalSDG: 1195000
         }
       ],
       cart: []
@@ -736,6 +1050,7 @@
     let state = loadState();
     let currentTab = 'store';
     let selectedCategory = 'all';
+    let selectedBrand = 'الكل';
     let activeReceiptText = '';
     let activeReceiptHtml = '';
 
@@ -745,15 +1060,39 @@
         if (!raw) return structuredClone(DEFAULT_DATA);
         const parsed = JSON.parse(raw);
         const settings = { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) };
-        if (settings.phone === '0912345678') settings.phone = '0912703131';
-        if (settings.address === 'الخرطوم — شارع القصر، عمارة السوق') settings.address = 'كوستي السوق الكبير';
-        return {
+        if (settings.phone === '0912345678' || !settings.phone) settings.phone = '0912703131';
+        if (!settings.address || settings.address === 'الخرطوم — شارع القصر، عمارة السوق' || settings.address === 'كوستي السوق الكبير') {
+          settings.address = 'كوستي السوق الكبير — ولاية النيل الأبيض، السودان';
+        }
+        if (!settings.mapsUrl) settings.mapsUrl = DEFAULT_MAPS_URL;
+        if (!settings.hours) settings.hours = 'يومياً: 9 صباحاً – 9 مساءً';
+        if (!settings.tagline || settings.tagline === 'هواتف ذكية · إكسسوارات · صيانة فورية') {
+          settings.tagline = 'GOBARA phone · كوستي السوق الكبير';
+        }
+        if (settings.name === 'جباره فون') settings.name = 'جبارة فون';
+
+        let products = Array.isArray(parsed.products) ? parsed.products : structuredClone(DEFAULT_DATA.products);
+        // Merge in the 2024–2026 Huawei/Samsung/Realme/HONOR catalog once on v1 -> v2 upgrade without wiping custom items
+        if ((parsed.catalogVersion || 1) < CATALOG_VERSION) {
+          const existingIds = new Set(products.map(p => p.id));
+          const existingNames = new Set(products.map(p => (p.name || '').toLowerCase()));
+          DEFAULT_DATA.products.forEach(np => {
+            if (!existingIds.has(np.id) && !existingNames.has(np.name.toLowerCase())) {
+              products.push(structuredClone(np));
+            }
+          });
+        }
+
+        const next = {
+          catalogVersion: CATALOG_VERSION,
           settings,
-          products: Array.isArray(parsed.products) ? parsed.products : structuredClone(DEFAULT_DATA.products),
+          products,
           repairs: Array.isArray(parsed.repairs) ? parsed.repairs : structuredClone(DEFAULT_DATA.repairs),
           invoices: Array.isArray(parsed.invoices) ? parsed.invoices : structuredClone(DEFAULT_DATA.invoices),
           cart: Array.isArray(parsed.cart) ? parsed.cart : []
         };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        return next;
       } catch {
         return structuredClone(DEFAULT_DATA);
       }
@@ -761,10 +1100,9 @@
 
     function saveState() {
       try {
+        state.catalogVersion = CATALOG_VERSION;
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // Ignore quota errors in restricted sandboxes
-      }
+      } catch {}
     }
 
     function esc(str) {
@@ -794,48 +1132,99 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
     function categoryLabel(id) {
       return (CATEGORIES.find(c => c.id === id) || {}).label || id;
     }
 
-    function renderDeviceArt(icon = 'phone-pro', tone = 'slate', size = 'card') {
-      const p = TONE_PALETTES[tone] || TONE_PALETTES.slate;
+    function phoneCleanAndWa() {
+      const clean = (state.settings.phone || '0912703131').replace(/[^\d+]/g, '');
+      const wa = clean.startsWith('0') ? '249' + clean.slice(1) : clean.replace('+', '');
+      return { clean, wa };
+    }
+
+    function openSocialLink(platform) {
+      const url = platform === 'facebook' ? (state.settings.facebookUrl || '').trim() : (state.settings.tiktokUrl || '').trim();
+      if (url) {
+        window.open(url, '_blank', 'noopener');
+      } else {
+        openSettingsModal(platform === 'facebook' ? 'sf-facebook' : 'sf-tiktok');
+        showToast(platform === 'facebook'
+          ? 'أضف رابط صفحة فيسبوك في الإعدادات ليفتح مباشرة'
+          : 'أضف رابط حساب تيك توك في الإعدادات ليفتح مباشرة');
+      }
+    }
+
+    function renderDeviceArt(icon = 'phone-ultra', tone = 'emerald', size = 'card') {
+      const p = TONE_PALETTES[tone] || TONE_PALETTES.emerald;
       const cls = size === 'modal' ? 'w-32 h-32' : 'w-24 h-24';
 
       if (icon === 'earbuds') {
-        return `
-          <svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <rect x="26" y="34" width="68" height="58" rx="22" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
-            <path d="M26 54h68" stroke="${p.rim}" stroke-width="2"/>
-            <rect x="46" y="51" width="28" height="5" rx="2.5" fill="${p.glow}" opacity="0.7"/>
-            <circle cx="60" cy="70" r="3" fill="#4ade80"/>
-            <path d="M40 24c0-5 5-8 9-8s8 3 8 8v10H40V24z" fill="${p.glow}" opacity="0.9"/>
-            <path d="M63 24c0-5 4-8 8-8s9 3 9 8v10H63V24z" fill="${p.glow}" opacity="0.9"/>
-          </svg>`;
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="26" y="34" width="68" height="58" rx="22" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <path d="M26 54h68" stroke="${p.rim}" stroke-width="2"/>
+          <rect x="46" y="51" width="28" height="5" rx="2.5" fill="${p.glow}" opacity="0.8"/>
+          <circle cx="60" cy="70" r="3" fill="#4ade80"/>
+          <path d="M40 24c0-5 5-8 9-8s8 3 8 8v10H40V24z" fill="${p.glow}" opacity="0.9"/>
+          <path d="M63 24c0-5 4-8 8-8s9 3 9 8v10H63V24z" fill="${p.glow}" opacity="0.9"/>
+        </svg>`;
       }
-
       if (icon === 'charger') {
-        return `
-          <svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <rect x="34" y="28" width="52" height="58" rx="14" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
-            <rect x="47" y="14" width="6" height="14" rx="2" fill="${p.glow}"/>
-            <rect x="67" y="14" width="6" height="14" rx="2" fill="${p.glow}"/>
-            <path d="M62 44l-8 14h8l-4 14 10-16h-8l2-12z" fill="${p.glow}"/>
-            <path d="M56 86v12c0 6 4 10 10 10h12" stroke="${p.rim}" stroke-width="4" stroke-linecap="round"/>
-          </svg>`;
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="34" y="28" width="52" height="58" rx="14" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <rect x="47" y="14" width="6" height="14" rx="2" fill="${p.glow}"/>
+          <rect x="67" y="14" width="6" height="14" rx="2" fill="${p.glow}"/>
+          <path d="M62 44l-8 14h8l-4 14 10-16h-8l2-12z" fill="${p.glow}"/>
+          <path d="M56 86v12c0 6 4 10 10 10h12" stroke="${p.rim}" stroke-width="4" stroke-linecap="round"/>
+        </svg>`;
       }
-
       if (icon === 'case') {
-        return `
-          <svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <rect x="26" y="16" width="50" height="88" rx="12" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
-            <rect x="34" y="24" width="18" height="22" rx="6" fill="${p.screen}" stroke="${p.glow}" stroke-width="1.5"/>
-            <rect x="44" y="12" width="50" height="88" rx="12" fill="${p.screen}" fill-opacity="0.72" stroke="${p.glow}" stroke-width="2"/>
-            <path d="M54 34l28-14" stroke="${p.glow}" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
-          </svg>`;
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="26" y="16" width="50" height="88" rx="12" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <rect x="34" y="24" width="18" height="22" rx="6" fill="${p.screen}" stroke="${p.glow}" stroke-width="1.5"/>
+          <rect x="44" y="12" width="50" height="88" rx="12" fill="${p.screen}" fill-opacity="0.72" stroke="${p.glow}" stroke-width="2"/>
+          <path d="M54 34l28-14" stroke="${p.glow}" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (icon === 'phone-huawei') {
+        // Distinctive Huawei Pura triangular camera module
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="30" y="10" width="60" height="100" rx="14" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <rect x="35" y="15" width="50" height="90" rx="10" fill="${p.screen}"/>
+          <path d="M40 20h28c4 0 6 4 4 8L58 50c-2 3-7 3-9 0L38 28c-2-4 0-8 2-8z" fill="${p.body}" stroke="${p.rim}" stroke-width="1.5"/>
+          <circle cx="48" cy="28" r="5" fill="#090d12" stroke="${p.glow}" stroke-width="1.4"/>
+          <circle cx="62" cy="28" r="4" fill="#090d12" stroke="${p.glow}" stroke-width="1.2"/>
+          <circle cx="53" cy="41" r="4.5" fill="#090d12" stroke="${p.glow}" stroke-width="1.3"/>
+          <rect x="49" y="96" width="22" height="3" rx="1.5" fill="${p.glow}" opacity="0.5"/>
+        </svg>`;
+      }
+      if (icon === 'phone-realme') {
+        // Distinctive circular camera island (Realme / HONOR style)
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="30" y="10" width="60" height="100" rx="14" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <rect x="35" y="15" width="50" height="90" rx="10" fill="${p.screen}"/>
+          <circle cx="60" cy="39" r="18" fill="${p.body}" stroke="${p.glow}" stroke-width="1.8"/>
+          <circle cx="53" cy="34" r="4.5" fill="#090d12" stroke="${p.glow}" stroke-width="1.1"/>
+          <circle cx="67" cy="34" r="4.5" fill="#090d12" stroke="${p.glow}" stroke-width="1.1"/>
+          <circle cx="60" cy="46" r="4.5" fill="#090d12" stroke="${p.glow}" stroke-width="1.1"/>
+          <circle cx="60" cy="39" r="2" fill="#fde68a"/>
+          <rect x="49" y="96" width="22" height="3" rx="1.5" fill="${p.glow}" opacity="0.5"/>
+        </svg>`;
+      }
+      if (icon === 'phone-ultra') {
+        // Samsung floating vertical lens array
+        return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <rect x="30" y="10" width="60" height="100" rx="8" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+          <rect x="35" y="15" width="50" height="90" rx="5" fill="${p.screen}"/>
+          <circle cx="46" cy="27" r="5" fill="#090d12" stroke="${p.glow}" stroke-width="1.4"/>
+          <circle cx="46" cy="40" r="5" fill="#090d12" stroke="${p.glow}" stroke-width="1.4"/>
+          <circle cx="46" cy="53" r="5" fill="#090d12" stroke="${p.glow}" stroke-width="1.4"/>
+          <circle cx="59" cy="33" r="3" fill="#090d12" stroke="${p.glow}" stroke-width="1.2"/>
+          <circle cx="59" cy="45" r="2" fill="#fde68a"/>
+          <rect x="49" y="96" width="22" height="3" rx="1.5" fill="${p.glow}" opacity="0.5"/>
+        </svg>`;
       }
 
       const cams = icon === 'phone-std'
@@ -847,35 +1236,94 @@
            <circle cx="57" cy="35" r="4.5" fill="#0b0f17" stroke="${p.glow}" stroke-width="1.2"/>
            <circle cx="57" cy="26" r="1.8" fill="#fde68a"/>`;
 
-      return `
-        <svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-          <rect x="30" y="10" width="60" height="100" rx="13" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
-          <rect x="35" y="15" width="50" height="90" rx="9" fill="${p.screen}"/>
-          <rect x="37" y="18" width="28" height="32" rx="8" fill="${p.body}" fill-opacity="0.6" stroke="${p.rim}" stroke-width="1.2"/>
-          ${cams}
-          <rect x="49" y="96" width="22" height="3" rx="1.5" fill="${p.glow}" opacity="0.5"/>
-        </svg>`;
+      return `<svg class="${cls}" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <rect x="30" y="10" width="60" height="100" rx="13" fill="${p.body}" stroke="${p.rim}" stroke-width="2.5"/>
+        <rect x="35" y="15" width="50" height="90" rx="9" fill="${p.screen}"/>
+        <rect x="37" y="18" width="28" height="32" rx="8" fill="${p.body}" fill-opacity="0.6" stroke="${p.rim}" stroke-width="1.2"/>
+        ${cams}
+        <rect x="49" y="96" width="22" height="3" rx="1.5" fill="${p.glow}" opacity="0.5"/>
+      </svg>`;
     }
 
     function applySettingsToChrome() {
-      document.getElementById('brand-name-display').textContent = state.settings.name || 'جباره فون';
-      document.getElementById('brand-tagline-display').textContent = state.settings.tagline || '';
+      const { clean, wa } = phoneCleanAndWa();
+      const mapsUrl = state.settings.mapsUrl || DEFAULT_MAPS_URL;
+
+      document.getElementById('brand-name-display').textContent = state.settings.name || 'جبارة فون';
+      document.getElementById('brand-tagline-display').textContent = state.settings.tagline || 'GOBARA phone · كوستي السوق الكبير';
       document.getElementById('currency-toggle-btn').textContent = state.settings.currency === 'USD' ? 'USD $' : 'ج.س';
-      document.getElementById('store-rate-hint').textContent =
-        `سعر الصرف المعتمد: 1$ = ${Number(state.settings.rate).toLocaleString('en-US')} ج.س`;
-      document.getElementById('footer-info').textContent =
-        `محل ${state.settings.name} — ${state.settings.address || 'البيانات محفوظة محلياً على هذا الجهاز'}`;
-      const phoneClean = (state.settings.phone || '').replace(/[^\d+]/g, '');
-      const waDigits = phoneClean.startsWith('0') ? '249' + phoneClean.slice(1) : phoneClean.replace('+', '');
-      document.getElementById('footer-contact').innerHTML = phoneClean
-        ? `<span class="flex items-center gap-3"><a href="tel:${esc(phoneClean)}" class="hover:text-[var(--foreground)] underline-offset-2 hover:underline">هاتف: ${esc(state.settings.phone)}</a><a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noopener" class="text-[var(--success)] font-semibold hover:underline">واتساب</a></span>`
-        : '';
+      document.getElementById('store-rate-hint').textContent = `سعر الصرف: 1$ = ${Number(state.settings.rate).toLocaleString('en-US')} ج.س`;
+
+      document.getElementById('hero-address-line').textContent = `${state.settings.address || 'كوستي السوق الكبير'} · ثقة وجودة وأسعار منافسة`;
+      document.getElementById('hero-phone-text').textContent = state.settings.phone || '0912703131';
+      document.getElementById('hero-call-link').href = `tel:${clean}`;
+      document.getElementById('hero-wa-link').href = `https://wa.me/${wa}`;
+      document.getElementById('hero-map-link').href = mapsUrl;
+
+      document.getElementById('contact-address-display').textContent = state.settings.address || 'كوستي السوق الكبير — ولاية النيل الأبيض، السودان';
+      document.getElementById('contact-hours-display').textContent = state.settings.hours || 'يومياً: 9 صباحاً – 9 مساءً';
+      document.getElementById('map-subtitle').textContent = state.settings.address || 'كوستي السوق الكبير — ولاية النيل الأبيض، السودان';
+      document.getElementById('open-google-maps-btn').href = mapsUrl;
+
+      document.getElementById('footer-info').textContent = `محل ${state.settings.name} (GOBARA phone) — ${state.settings.address || 'كوستي السوق الكبير'}`;
+      document.getElementById('footer-contact').innerHTML =
+        `<span class="flex items-center gap-3 flex-wrap justify-center">
+          <a href="tel:${esc(clean)}" class="hover:text-[var(--foreground)] hover:underline">هاتف: ${esc(state.settings.phone)}</a>
+          <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" class="text-[var(--success)] font-bold hover:underline">واتساب</a>
+          <a href="${esc(mapsUrl)}" target="_blank" rel="noopener" class="text-[var(--primary)] font-bold hover:underline">الخريطة</a>
+        </span>`;
 
       const activeRepairs = state.repairs.filter(r => r.status !== 'delivered').length;
       document.getElementById('repairs-count-pill').textContent = activeRepairs;
       document.getElementById('invoices-count-pill').textContent = state.invoices.length;
       const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('cart-badge').textContent = cartQty;
+
+      renderSocialCards();
+    }
+
+    function renderSocialCards() {
+      const { clean, wa } = phoneCleanAndWa();
+      const fbSet = Boolean((state.settings.facebookUrl || '').trim());
+      const ttSet = Boolean((state.settings.tiktokUrl || '').trim());
+      document.getElementById('social-cards-grid').innerHTML = `
+        <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" class="social-card">
+          <div class="social-icon-box bg-wa">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm">واتساب جبارة فون</div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(state.settings.phone)}</div>
+          </div>
+        </a>
+        <a href="tel:${esc(clean)}" class="social-card">
+          <div class="social-icon-box bg-call">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm">اتصال مباشر</div>
+            <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(state.settings.phone)}</div>
+          </div>
+        </a>
+        <button type="button" onclick="openSocialLink('facebook')" class="social-card text-right cursor-pointer w-full">
+          <div class="social-icon-box bg-fb">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm">صفحة فيسبوك</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${fbSet ? 'افتح الصفحة الرسمية' : 'اضغط لإضافة الرابط'}</div>
+          </div>
+        </button>
+        <button type="button" onclick="openSocialLink('tiktok')" class="social-card text-right cursor-pointer w-full">
+          <div class="social-icon-box bg-tt">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-bold text-sm">حساب تيك توك</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${ttSet ? 'افتح الحساب الرسمي' : 'اضغط لإضافة الرابط'}</div>
+          </div>
+        </button>
+      `;
     }
 
     function toggleCurrency() {
@@ -888,7 +1336,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['store', 'repairs', 'inventory', 'invoices'].forEach(t => {
+      ['store', 'repairs', 'inventory', 'invoices', 'contact'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
@@ -902,31 +1350,34 @@
       renderAll();
     }
 
+    function renderBrandChips() {
+      const wrap = document.getElementById('brand-chips');
+      wrap.innerHTML = QUICK_BRANDS.map(b => {
+        const active = selectedBrand === b;
+        return `<button type="button" onclick="selectBrand('${esc(b)}')" class="whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold border transition cursor-pointer ${
+          active
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }">${esc(b)}</button>`;
+      }).join('');
+    }
+
+    function selectBrand(brand) {
+      selectedBrand = brand;
+      renderBrandChips();
+      renderStore();
+    }
+
     function renderCategoryChips() {
       const wrap = document.getElementById('category-chips');
       wrap.innerHTML = CATEGORIES.map(cat => {
         const active = selectedCategory === cat.id;
-        return `
-          <button
-            type="button"
-            onclick="selectCategory('${cat.id}')"
-            class="whitespace-nowrap px-3.5 py-2 rounded-full text-xs font-semibold border transition cursor-pointer ${
-              active
-                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
-                : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
-            }"
-          >${esc(cat.label)}</button>
-        `;
+        return `<button type="button" onclick="selectCategory('${cat.id}')" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
+          active
+            ? 'gold-badge'
+            : 'bg-transparent text-[var(--muted-foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
+        }">${esc(cat.label)}</button>`;
       }).join('');
-    }
-
-    function populateBrandFilter() {
-      const select = document.getElementById('store-brand-filter');
-      const prev = select.value || 'all';
-      const brands = [...new Set(state.products.map(p => p.brand).filter(Boolean))].sort();
-      select.innerHTML = `<option value="all">كل الماركات</option>` +
-        brands.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join('');
-      select.value = brands.includes(prev) ? prev : 'all';
     }
 
     function selectCategory(id) {
@@ -937,28 +1388,32 @@
 
     function resetStoreFilters() {
       document.getElementById('store-search').value = '';
-      document.getElementById('store-brand-filter').value = 'all';
-      document.getElementById('store-sort').value = 'featured';
+      document.getElementById('store-year-filter').value = 'all';
+      document.getElementById('store-sort').value = 'newest';
       selectedCategory = 'all';
+      selectedBrand = 'الكل';
+      renderBrandChips();
       renderCategoryChips();
       renderStore();
     }
 
     function renderStore() {
       const q = (document.getElementById('store-search').value || '').trim().toLowerCase();
-      const brand = document.getElementById('store-brand-filter').value;
+      const yearFilter = document.getElementById('store-year-filter').value;
       const sort = document.getElementById('store-sort').value;
 
       let list = state.products.filter(p => {
         if (selectedCategory !== 'all' && p.category !== selectedCategory) return false;
-        if (brand !== 'all' && p.brand !== brand) return false;
+        if (selectedBrand !== 'الكل' && p.brand !== selectedBrand) return false;
+        if (yearFilter !== 'all' && String(p.year || '') !== yearFilter) return false;
         if (q) {
-          const hay = `${p.name} ${p.brand} ${p.storage || ''} ${p.colorName || ''} ${p.specs || ''} ${p.condition}`.toLowerCase();
+          const hay = `${p.name} ${p.brand} ${p.year || ''} ${p.storage || ''} ${p.colorName || ''} ${p.specs || ''} ${p.condition}`.toLowerCase();
           return hay.includes(q);
         }
         return true;
       });
 
+      if (sort === 'newest') list.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || b.priceSDG - a.priceSDG);
       if (sort === 'price-asc') list.sort((a, b) => a.priceSDG - b.priceSDG);
       if (sort === 'price-desc') list.sort((a, b) => b.priceSDG - a.priceSDG);
       if (sort === 'stock-desc') list.sort((a, b) => b.stock - a.stock);
@@ -988,26 +1443,25 @@
               class="w-full py-5 px-4 bg-[var(--content)] border-b border-[var(--card-border)] flex flex-col items-center justify-center relative cursor-pointer"
             >
               <span class="absolute top-3 right-3 text-xs font-semibold px-2 py-0.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">${esc(p.condition)}</span>
+              ${p.year ? `<span class="absolute top-3 left-3 text-xs font-bold px-2 py-0.5 rounded-md year-badge tabular-nums">${esc(p.year)}</span>` : ''}
               ${renderDeviceArt(p.icon, p.tone)}
             </button>
             <div class="p-4 flex-1 flex flex-col gap-2.5">
               <div>
                 <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)] mb-1">
-                  <span>${esc(p.brand)}</span>
+                  <span class="font-semibold text-[var(--primary)]">${esc(p.brand)}</span>
                   <span class="${stockCls} font-semibold tabular-nums">${stockText}</span>
                 </div>
                 <button type="button" onclick="openProductDetail('${esc(p.id)}')" class="text-right font-bold text-sm leading-snug hover:text-[var(--primary)] transition cursor-pointer line-clamp-1">${esc(p.name)}</button>
                 <p class="text-xs text-[var(--muted-foreground)] mt-0.5 truncate">${esc(p.storage || '')}${p.colorName ? ' · ' + esc(p.colorName) : ''}</p>
               </div>
               <div class="mt-auto pt-3 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-base font-bold tabular-nums leading-tight">${formatPrice(p.priceSDG)}</div>
-                </div>
+                <div class="text-base font-extrabold tabular-nums leading-tight">${formatPrice(p.priceSDG)}</div>
                 <button
                   type="button"
                   ${outOfStock ? 'disabled' : ''}
                   onclick="addToCart('${esc(p.id)}')"
-                  class="h-9 px-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+                  class="h-9 px-3.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
                 >${outOfStock ? 'نفد' : '+ للسلة'}</button>
               </div>
             </div>
@@ -1022,45 +1476,24 @@
       const outOfStock = p.stock <= 0;
       document.getElementById('product-detail-content').innerHTML = `
         <div class="flex items-center justify-between mb-4">
-          <span class="text-xs font-semibold text-[var(--muted-foreground)]">${esc(categoryLabel(p.category))} · ${esc(p.brand)}</span>
+          <span class="text-xs font-semibold text-[var(--muted-foreground)]">${esc(categoryLabel(p.category))} · ${esc(p.brand)}${p.year ? ' · إصدار ' + esc(p.year) : ''}</span>
           <button type="button" onclick="closeModal('product-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-[var(--secondary)] text-lg cursor-pointer" aria-label="إغلاق">×</button>
         </div>
         <div class="bg-[var(--content)] border border-[var(--card-border)] rounded-2xl py-6 flex justify-center mb-4">
           ${renderDeviceArt(p.icon, p.tone, 'modal')}
         </div>
         <h3 class="text-lg font-bold mb-1">${esc(p.name)}</h3>
-        <div class="text-xl font-bold tabular-nums mb-4">${formatPrice(p.priceSDG)} <span class="text-xs font-normal text-[var(--muted-foreground)]">${state.settings.currency === 'USD' ? `(${formatSDG(p.priceSDG)})` : ''}</span></div>
+        <div class="text-xl font-extrabold text-[var(--primary)] tabular-nums mb-4">${formatPrice(p.priceSDG)} <span class="text-xs font-normal text-[var(--muted-foreground)]">${state.settings.currency === 'USD' ? `(${formatSDG(p.priceSDG)})` : ''}</span></div>
         <div class="grid grid-cols-2 gap-2.5 text-xs mb-4">
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)] mb-0.5">الحالة</div>
-            <div class="font-semibold">${esc(p.condition)}</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)] mb-0.5">الضمان</div>
-            <div class="font-semibold">${esc(p.warranty || '—')}</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)] mb-0.5">السعة / المواصفة</div>
-            <div class="font-semibold">${esc(p.storage || '—')}</div>
-          </div>
-          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]">
-            <div class="text-[var(--muted-foreground)] mb-0.5">الكمية المتوفرة</div>
-            <div class="font-semibold tabular-nums">${p.stock} قطعة</div>
-          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] mb-0.5">الحالة</div><div class="font-semibold">${esc(p.condition)}</div></div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] mb-0.5">الضمان</div><div class="font-semibold">${esc(p.warranty || '—')}</div></div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] mb-0.5">السعة / الذاكرة</div><div class="font-semibold">${esc(p.storage || '—')}</div></div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)] mb-0.5">الكمية المتوفرة</div><div class="font-semibold tabular-nums">${p.stock} قطعة</div></div>
         </div>
         <p class="text-sm text-[var(--muted-foreground)] leading-relaxed mb-5">${esc(p.specs || 'لا توجد تفاصيل إضافية.')}</p>
         <div class="flex gap-2">
-          <button
-            type="button"
-            ${outOfStock ? 'disabled' : ''}
-            onclick="addToCart('${esc(p.id)}'); closeModal('product-detail-modal');"
-            class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer disabled:opacity-40"
-          >${outOfStock ? 'نفدت الكمية' : 'إضافة إلى سلة البيع'}</button>
-          <button
-            type="button"
-            onclick="closeModal('product-detail-modal'); openProductModal('${esc(p.id)}');"
-            class="px-4 h-11 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer"
-          >تعديل</button>
+          <button type="button" ${outOfStock ? 'disabled' : ''} onclick="addToCart('${esc(p.id)}'); closeModal('product-detail-modal');" class="flex-1 h-11 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90 transition cursor-pointer disabled:opacity-40">${outOfStock ? 'نفدت الكمية' : 'إضافة إلى سلة البيع'}</button>
+          <button type="button" onclick="closeModal('product-detail-modal'); openProductModal('${esc(p.id)}');" class="px-4 h-11 rounded-xl border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer">تعديل</button>
         </div>
       `;
       document.getElementById('product-detail-modal').classList.remove('hidden');
@@ -1071,10 +1504,7 @@
       if (!p || p.stock <= 0) return;
       const existing = state.cart.find(c => c.id === productId);
       if (existing) {
-        if (existing.qty >= p.stock) {
-          showToast('وصلت للحد الأقصى المتوفر في المخزون');
-          return;
-        }
+        if (existing.qty >= p.stock) { showToast('وصلت للحد الأقصى المتوفر في المخزون'); return; }
         existing.qty += 1;
       } else {
         state.cart.push({ id: p.id, qty: 1 });
@@ -1084,24 +1514,16 @@
       showToast(`تمت إضافة ${p.name} إلى السلة`);
     }
 
-    function openCart() {
-      renderCart();
-      document.getElementById('cart-modal').classList.remove('hidden');
-    }
+    function openCart() { renderCart(); document.getElementById('cart-modal').classList.remove('hidden'); }
 
     function updateCartQty(productId, delta) {
       const item = state.cart.find(c => c.id === productId);
       const p = state.products.find(x => x.id === productId);
       if (!item) return;
       const next = item.qty + delta;
-      if (next <= 0) {
-        state.cart = state.cart.filter(c => c.id !== productId);
-      } else if (p && next > p.stock) {
-        showToast('لا توجد كمية إضافية في المخزون');
-        return;
-      } else {
-        item.qty = next;
-      }
+      if (next <= 0) state.cart = state.cart.filter(c => c.id !== productId);
+      else if (p && next > p.stock) { showToast('لا توجد كمية إضافية في المخزون'); return; }
+      else item.qty = next;
       saveState();
       applySettingsToChrome();
       renderCart();
@@ -1109,22 +1531,15 @@
 
     function renderCart() {
       const wrap = document.getElementById('cart-items');
-      const itemsDetailed = state.cart
-        .map(ci => {
-          const p = state.products.find(x => x.id === ci.id);
-          return p ? { ...p, qty: ci.qty } : null;
-        })
-        .filter(Boolean);
+      const itemsDetailed = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.id);
+        return p ? { ...p, qty: ci.qty } : null;
+      }).filter(Boolean);
 
-      const totalQty = itemsDetailed.reduce((s, x) => s + x.qty, 0);
-      document.getElementById('cart-subtitle').textContent = `${totalQty} عناصر`;
+      document.getElementById('cart-subtitle').textContent = `${itemsDetailed.reduce((s, x) => s + x.qty, 0)} عناصر`;
 
       if (!itemsDetailed.length) {
-        wrap.innerHTML = `
-          <div class="py-12 text-center text-[var(--muted-foreground)]">
-            <p class="text-sm font-semibold text-[var(--foreground)] mb-1">السلة فارغة</p>
-            <p class="text-xs">اختر المنتجات من المتجر لإضافتها إلى الفاتورة</p>
-          </div>`;
+        wrap.innerHTML = `<div class="py-12 text-center text-[var(--muted-foreground)]"><p class="text-sm font-semibold text-[var(--foreground)] mb-1">السلة فارغة</p><p class="text-xs">اختر المنتجات من المتجر لإضافتها إلى الفاتورة</p></div>`;
       } else {
         wrap.innerHTML = itemsDetailed.map(item => `
           <div class="p-3 rounded-xl bg-[var(--content)] border border-[var(--card-border)] flex items-center gap-3">
@@ -1145,55 +1560,36 @@
       }
 
       const subtotal = itemsDetailed.reduce((s, x) => s + x.priceSDG * x.qty, 0);
-      const rawDiscount = Math.max(0, Number(document.getElementById('checkout-discount').value) || 0);
-      const discount = Math.min(subtotal, rawDiscount);
-      const total = subtotal - discount;
-
+      const discount = Math.min(subtotal, Math.max(0, Number(document.getElementById('checkout-discount').value) || 0));
       document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
       document.getElementById('cart-discount-display').textContent = discount > 0 ? '− ' + formatPrice(discount) : formatPrice(0);
-      document.getElementById('cart-total').textContent = formatPrice(total);
+      document.getElementById('cart-total').textContent = formatPrice(subtotal - discount);
       document.getElementById('checkout-btn').disabled = itemsDetailed.length === 0;
     }
 
     function completeSale() {
-      const itemsDetailed = state.cart
-        .map(ci => {
-          const p = state.products.find(x => x.id === ci.id);
-          return p ? { product: p, qty: ci.qty } : null;
-        })
-        .filter(Boolean);
-
+      const itemsDetailed = state.cart.map(ci => {
+        const p = state.products.find(x => x.id === ci.id);
+        return p ? { product: p, qty: ci.qty } : null;
+      }).filter(Boolean);
       if (!itemsDetailed.length) return;
 
       const subtotal = itemsDetailed.reduce((s, x) => s + x.product.priceSDG * x.qty, 0);
       const discount = Math.min(subtotal, Math.max(0, Number(document.getElementById('checkout-discount').value) || 0));
-      const total = subtotal - discount;
-
-      // Deduct stock
-      itemsDetailed.forEach(({ product, qty }) => {
-        product.stock = Math.max(0, product.stock - qty);
-      });
+      itemsDetailed.forEach(({ product, qty }) => { product.stock = Math.max(0, product.stock - qty); });
 
       const now = new Date();
       const pad = n => String(n).padStart(2, '0');
-      const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
-      const invNum = `INV-${now.getFullYear()}-${String(state.invoices.length + 1).padStart(3, '0')}`;
-
       const invoice = {
-        id: invNum,
-        date: dateStr,
+        id: `INV-${now.getFullYear()}-${String(state.invoices.length + 1).padStart(3, '0')}`,
+        date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`,
         customer: (document.getElementById('checkout-customer').value || '').trim() || 'عميل نقدي',
         phone: (document.getElementById('checkout-phone').value || '').trim(),
         payment: document.getElementById('checkout-payment').value,
         discountSDG: discount,
-        items: itemsDetailed.map(({ product, qty }) => ({
-          id: product.id,
-          name: product.name,
-          qty,
-          priceSDG: product.priceSDG
-        })),
+        items: itemsDetailed.map(({ product, qty }) => ({ id: product.id, name: product.name, qty, priceSDG: product.priceSDG })),
         subtotalSDG: subtotal,
-        totalSDG: total
+        totalSDG: subtotal - discount
       };
 
       state.invoices.unshift(invoice);
@@ -1201,7 +1597,6 @@
       document.getElementById('checkout-customer').value = '';
       document.getElementById('checkout-phone').value = '';
       document.getElementById('checkout-discount').value = '0';
-
       saveState();
       applySettingsToChrome();
       closeModal('cart-modal');
@@ -1215,7 +1610,8 @@
       if (!inv) return;
       const lines = inv.items.map(it => `• ${it.name} × ${it.qty} = ${formatSDG(it.priceSDG * it.qty)}`).join('\n');
       activeReceiptText = [
-        `فاتورة بيع — محل ${state.settings.name}`,
+        `فاتورة بيع — محل ${state.settings.name} (GOBARA phone)`,
+        `العنوان: ${state.settings.address}`,
         `رقم الفاتورة: ${inv.id}`,
         `التاريخ: ${inv.date}`,
         `العميل: ${inv.customer}${inv.phone ? ' (' + inv.phone + ')' : ''}`,
@@ -1225,43 +1621,28 @@
         `------------------------`,
         inv.discountSDG > 0 ? `الخصم: ${formatSDG(inv.discountSDG)}` : null,
         `الإجمالي: ${formatSDG(inv.totalSDG)}`,
-        state.settings.phone ? `للتواصل: ${state.settings.phone}` : null,
+        `للتواصل / واتساب: ${state.settings.phone}`,
         `شكراً لتعاملكم معنا!`
       ].filter(Boolean).join('\n');
 
       activeReceiptHtml = `
         <div style="text-align:center;border-bottom:1px dashed var(--border);padding-bottom:10px;margin-bottom:10px;">
-          <div style="font-size:16px;font-weight:800;">محل ${esc(state.settings.name)}</div>
+          <img src="./assets/logo.png" alt="جبارة فون" style="width:74px;height:74px;object-fit:contain;margin:0 auto 6px;border-radius:10px;background:#fff;padding:4px;" />
+          <div style="font-size:15px;font-weight:800;">محل ${esc(state.settings.name)}</div>
           <div style="font-size:12px;color:var(--muted-foreground);">${esc(state.settings.address)}</div>
-          ${state.settings.phone ? `<div style="font-size:12px;color:var(--muted-foreground);">${esc(state.settings.phone)}</div>` : ''}
+          <div style="font-size:12px;color:var(--muted-foreground);">${esc(state.settings.phone)}</div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-          <span>رقم الفاتورة</span><strong>${esc(inv.id)}</strong>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-          <span>التاريخ</span><span>${esc(inv.date)}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
-          <span>العميل</span><span>${esc(inv.customer)}</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;">
-          <span>الدفع</span><span>${esc(inv.payment)}</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>رقم الفاتورة</span><strong>${esc(inv.id)}</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>التاريخ</span><span>${esc(inv.date)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>العميل</span><span>${esc(inv.customer)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px;"><span>الدفع</span><span>${esc(inv.payment)}</span></div>
         <div style="border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);padding:8px 0;margin-bottom:10px;">
-          ${inv.items.map(it => `
-            <div style="display:flex;justify-content:space-between;font-size:12px;margin:4px 0;">
-              <span>${esc(it.name)} × ${it.qty}</span>
-              <span class="tabular-nums">${formatSDG(it.priceSDG * it.qty)}</span>
-            </div>
-          `).join('')}
+          ${inv.items.map(it => `<div style="display:flex;justify-content:space-between;font-size:12px;margin:4px 0;"><span>${esc(it.name)} × ${it.qty}</span><span class="tabular-nums">${formatSDG(it.priceSDG * it.qty)}</span></div>`).join('')}
         </div>
         ${inv.discountSDG > 0 ? `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>الخصم</span><span class="tabular-nums">− ${formatSDG(inv.discountSDG)}</span></div>` : ''}
-        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;">
-          <span>الإجمالي</span><span class="tabular-nums">${formatSDG(inv.totalSDG)}</span>
-        </div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;"><span>الإجمالي</span><span class="tabular-nums">${formatSDG(inv.totalSDG)}</span></div>
         <div style="text-align:center;font-size:12px;color:var(--muted-foreground);margin-top:12px;">شكراً لتسوقكم من ${esc(state.settings.name)}</div>
       `;
-
       document.getElementById('receipt-modal-title').textContent = `فاتورة ${inv.id}`;
       document.getElementById('receipt-preview-body').innerHTML = activeReceiptHtml;
       document.getElementById('receipt-modal').classList.remove('hidden');
@@ -1273,6 +1654,7 @@
       const st = (REPAIR_STATUSES[r.status] || {}).label || r.status;
       activeReceiptText = [
         `إيصال استلام صيانة — محل ${state.settings.name}`,
+        `العنوان: ${state.settings.address}`,
         `رقم الطلب: ${r.id}`,
         `التاريخ: ${r.date}`,
         `العميل: ${r.customer} (${r.phone})`,
@@ -1281,13 +1663,15 @@
         `الحالة: ${st}`,
         `التكلفة التقديرية: ${formatSDG(r.costSDG)}`,
         r.notes ? `ملاحظات: ${r.notes}` : null,
-        state.settings.phone ? `للاستفسار: ${state.settings.phone}` : null
+        `للاستفسار / واتساب: ${state.settings.phone}`
       ].filter(Boolean).join('\n');
 
       activeReceiptHtml = `
         <div style="text-align:center;border-bottom:1px dashed var(--border);padding-bottom:10px;margin-bottom:10px;">
-          <div style="font-size:16px;font-weight:800;">إيصال صيانة — ${esc(state.settings.name)}</div>
+          <img src="./assets/logo.png" alt="جبارة فون" style="width:68px;height:68px;object-fit:contain;margin:0 auto 6px;border-radius:10px;background:#fff;padding:4px;" />
+          <div style="font-size:15px;font-weight:800;">إيصال صيانة — ${esc(state.settings.name)}</div>
           <div style="font-size:12px;color:var(--muted-foreground);">${esc(state.settings.address)}</div>
+          <div style="font-size:12px;color:var(--muted-foreground);">${esc(state.settings.phone)}</div>
         </div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>رقم الإيصال</span><strong>${esc(r.id)}</strong></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>العميل</span><span>${esc(r.customer)}</span></div>
@@ -1295,20 +1679,16 @@
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>الجهاز</span><span>${esc(r.device)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>العطل</span><span>${esc(r.issue)}</span></div>
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>الحالة</span><strong>${esc(st)}</strong></div>
-        <div style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:800;">
-          <span>التكلفة التقديرية</span><span class="tabular-nums">${formatSDG(r.costSDG)}</span>
-        </div>
+        <div style="border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;display:flex;justify-content:space-between;font-size:14px;font-weight:800;"><span>التكلفة التقديرية</span><span class="tabular-nums">${formatSDG(r.costSDG)}</span></div>
         ${r.notes ? `<div style="font-size:12px;color:var(--muted-foreground);margin-top:8px;">ملاحظات: ${esc(r.notes)}</div>` : ''}
       `;
-
       document.getElementById('receipt-modal-title').textContent = `إيصال صيانة ${r.id}`;
       document.getElementById('receipt-preview-body').innerHTML = activeReceiptHtml;
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
 
     function printCurrentReceipt() {
-      const area = document.getElementById('print-area');
-      area.innerHTML = `<div style="max-width:340px;margin:0 auto;direction:rtl;font-family:Tahoma,Arial,sans-serif;">${activeReceiptHtml}</div>`;
+      document.getElementById('print-area').innerHTML = `<div style="max-width:340px;margin:0 auto;direction:rtl;font-family:Tahoma,Arial,sans-serif;">${activeReceiptHtml}</div>`;
       window.print();
     }
 
@@ -1331,35 +1711,20 @@
     function renderRepairs() {
       const counts = { received: 0, fixing: 0, ready: 0, delivered: 0 };
       state.repairs.forEach(r => { if (counts[r.status] !== undefined) counts[r.status]++; });
-
       document.getElementById('repair-stats').innerHTML = [
         { label: 'قيد الفحص', value: counts.received, cls: 'text-[var(--warning)]' },
         { label: 'قيد الإصلاح', value: counts.fixing, cls: 'text-[var(--link)]' },
         { label: 'جاهز للاستلام', value: counts.ready, cls: 'text-[var(--success)]' },
         { label: 'تم التسليم', value: counts.delivered, cls: 'text-[var(--muted-foreground)]' }
-      ].map(s => `
-        <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">${s.label}</div>
-          <div class="text-2xl font-bold tabular-nums mt-1 ${s.cls}">${s.value}</div>
-        </div>
-      `).join('');
+      ].map(s => `<div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">${s.label}</div><div class="text-2xl font-bold tabular-nums mt-1 ${s.cls}">${s.value}</div></div>`).join('');
 
       const q = (document.getElementById('repair-search').value || '').trim().toLowerCase();
       const filter = document.getElementById('repair-status-filter').value;
-
-      const list = state.repairs.filter(r => {
-        if (filter !== 'all' && r.status !== filter) return false;
-        if (q) return `${r.id} ${r.customer} ${r.phone} ${r.device} ${r.issue}`.toLowerCase().includes(q);
-        return true;
-      });
+      const list = state.repairs.filter(r => (filter === 'all' || r.status === filter) && (!q || `${r.id} ${r.customer} ${r.phone} ${r.device} ${r.issue}`.toLowerCase().includes(q)));
 
       const wrap = document.getElementById('repairs-list');
       const empty = document.getElementById('repairs-empty');
-      if (!list.length) {
-        wrap.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
+      if (!list.length) { wrap.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
 
       wrap.innerHTML = list.map(r => {
@@ -1386,11 +1751,7 @@
             </div>
             ${r.notes ? `<p class="text-xs bg-[var(--content)] rounded-lg px-3 py-2 text-[var(--muted-foreground)]">${esc(r.notes)}</p>` : ''}
             <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--card-border)]">
-              <select
-                aria-label="تغيير حالة الصيانة"
-                onchange="updateRepairStatus('${esc(r.id)}', this.value)"
-                class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer"
-              >
+              <select aria-label="تغيير حالة الصيانة" onchange="updateRepairStatus('${esc(r.id)}', this.value)" class="h-8 px-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">
                 <option value="received" ${r.status === 'received' ? 'selected' : ''}>قيد الفحص</option>
                 <option value="fixing" ${r.status === 'fixing' ? 'selected' : ''}>قيد الإصلاح</option>
                 <option value="ready" ${r.status === 'ready' ? 'selected' : ''}>جاهز للاستلام</option>
@@ -1438,12 +1799,7 @@
         if (idx >= 0) state.repairs[idx] = { ...state.repairs[idx], ...payload };
         showToast('تم تحديث طلب الصيانة');
       } else {
-        const newId = `R-${1040 + state.repairs.length + Math.floor(Math.random() * 8 + 1)}`;
-        state.repairs.unshift({
-          id: newId,
-          date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
-          ...payload
-        });
+        state.repairs.unshift({ id: `R-${1040 + state.repairs.length + Math.floor(Math.random() * 8 + 1)}`, date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`, ...payload });
         showToast('تم تسجيل استلام الجهاز');
       }
       saveState();
@@ -1476,46 +1832,29 @@
       const totalUnits = state.products.reduce((s, p) => s + (Number(p.stock) || 0), 0);
       const totalValue = state.products.reduce((s, p) => s + (Number(p.priceSDG) || 0) * (Number(p.stock) || 0), 0);
       const lowStockCount = state.products.filter(p => p.stock <= 2).length;
-
       document.getElementById('inventory-stats').innerHTML = [
         { label: 'عدد الأصناف', value: totalItems, cls: '' },
         { label: 'إجمالي القطع', value: totalUnits, cls: '' },
         { label: 'قيمة المخزون', value: formatPrice(totalValue), cls: 'text-base sm:text-xl' },
         { label: 'أصناف منخفضة (≤2)', value: lowStockCount, cls: lowStockCount > 0 ? 'text-[var(--warning)]' : 'text-[var(--success)]' }
-      ].map(s => `
-        <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">${s.label}</div>
-          <div class="text-xl sm:text-2xl font-bold tabular-nums mt-1 ${s.cls}">${s.value}</div>
-        </div>
-      `).join('');
+      ].map(s => `<div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">${s.label}</div><div class="text-xl sm:text-2xl font-bold tabular-nums mt-1 ${s.cls}">${s.value}</div></div>`).join('');
 
       const q = (document.getElementById('inventory-search').value || '').trim().toLowerCase();
-      const rows = state.products.filter(p =>
-        !q || `${p.name} ${p.brand} ${p.storage || ''} ${p.condition}`.toLowerCase().includes(q)
-      );
-
+      const rows = state.products.filter(p => !q || `${p.name} ${p.brand} ${p.year || ''} ${p.storage || ''} ${p.condition}`.toLowerCase().includes(q));
       document.getElementById('inventory-tbody').innerHTML = rows.map(p => {
-        const stockBadge = p.stock <= 0
-          ? 'text-[var(--error)]'
-          : p.stock <= 2
-            ? 'text-[var(--warning)]'
-            : 'text-[var(--success)]';
+        const stockBadge = p.stock <= 0 ? 'text-[var(--error)]' : p.stock <= 2 ? 'text-[var(--warning)]' : 'text-[var(--success)]';
         return `
           <tr class="hover:bg-[var(--content)] transition">
-            <td class="py-3 px-4">
-              <div class="font-semibold">${esc(p.name)}</div>
-              <div class="text-xs text-[var(--muted-foreground)]">${esc(p.brand)}${p.storage ? ' · ' + esc(p.storage) : ''}</div>
-            </td>
+            <td class="py-3 px-4"><div class="font-semibold">${esc(p.name)}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(p.brand)}${p.storage ? ' · ' + esc(p.storage) : ''}</div></td>
+            <td class="py-3 px-3 text-xs tabular-nums">${esc(p.year || '—')}</td>
             <td class="py-3 px-3 text-xs">${esc(categoryLabel(p.category))}</td>
-            <td class="py-3 px-3 text-xs">${esc(p.condition)}</td>
             <td class="py-3 px-3 font-semibold tabular-nums">${formatPrice(p.priceSDG)}</td>
             <td class="py-3 px-3 font-bold tabular-nums ${stockBadge}">${p.stock}</td>
             <td class="py-3 px-4 text-left whitespace-nowrap">
               <button type="button" onclick="openProductModal('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold hover:bg-[var(--secondary)] cursor-pointer ml-1">تعديل</button>
               <button type="button" onclick="deleteProduct('${esc(p.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--error)] hover:bg-[var(--secondary)] cursor-pointer">حذف</button>
             </td>
-          </tr>
-        `;
+          </tr>`;
       }).join('');
     }
 
@@ -1525,15 +1864,16 @@
       document.getElementById('pf-id').value = p ? p.id : '';
       document.getElementById('pf-name').value = p ? p.name : '';
       document.getElementById('pf-brand').value = p ? p.brand : '';
+      document.getElementById('pf-year').value = p ? (p.year || 2025) : 2026;
       document.getElementById('pf-category').value = p ? p.category : 'smartphones';
       document.getElementById('pf-price').value = p ? p.priceSDG : '';
       document.getElementById('pf-stock').value = p ? p.stock : 1;
       document.getElementById('pf-condition').value = p ? p.condition : 'جديد';
-      document.getElementById('pf-warranty').value = p ? (p.warranty || '') : '6 أشهر';
+      document.getElementById('pf-warranty').value = p ? (p.warranty || '') : 'سنة كاملة';
       document.getElementById('pf-storage').value = p ? (p.storage || '') : '';
       document.getElementById('pf-color-name').value = p ? (p.colorName || '') : '';
-      document.getElementById('pf-tone').value = p ? (p.tone || 'slate') : 'slate';
-      document.getElementById('pf-icon').value = p ? (p.icon || 'phone-pro') : 'phone-pro';
+      document.getElementById('pf-tone').value = p ? (p.tone || 'emerald') : 'emerald';
+      document.getElementById('pf-icon').value = p ? (p.icon || 'phone-ultra') : 'phone-ultra';
       document.getElementById('pf-specs').value = p ? (p.specs || '') : '';
       document.getElementById('product-form-modal').classList.remove('hidden');
     }
@@ -1544,6 +1884,7 @@
       const payload = {
         name: document.getElementById('pf-name').value.trim(),
         brand: document.getElementById('pf-brand').value.trim(),
+        year: Number(document.getElementById('pf-year').value) || 2025,
         category: document.getElementById('pf-category').value,
         priceSDG: Number(document.getElementById('pf-price').value) || 0,
         stock: Math.max(0, Math.floor(Number(document.getElementById('pf-stock').value) || 0)),
@@ -1564,7 +1905,6 @@
         showToast('تمت إضافة المنتج إلى المتجر');
       }
       saveState();
-      populateBrandFilter();
       closeModal('product-form-modal');
       renderAll();
     }
@@ -1574,7 +1914,6 @@
       state.cart = state.cart.filter(c => c.id !== id);
       saveState();
       applySettingsToChrome();
-      populateBrandFilter();
       renderAll();
       showToast('تم حذف المنتج من المخزون');
     }
@@ -1583,30 +1922,18 @@
     function renderInvoices() {
       const filter = document.getElementById('invoice-payment-filter').value;
       const list = state.invoices.filter(inv => filter === 'all' || inv.payment === filter);
-
       const totalRevenue = state.invoices.reduce((s, inv) => s + (Number(inv.totalSDG) || 0), 0);
       const totalDiscount = state.invoices.reduce((s, inv) => s + (Number(inv.discountSDG) || 0), 0);
-
       document.getElementById('invoice-stats').innerHTML = [
         { label: 'إجمالي المبيعات', value: formatPrice(totalRevenue) },
         { label: 'عدد الفواتير', value: state.invoices.length },
         { label: 'إجمالي الخصومات', value: formatPrice(totalDiscount) }
-      ].map(s => `
-        <div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]">
-          <div class="text-xs text-[var(--muted-foreground)]">${s.label}</div>
-          <div class="text-xl font-bold tabular-nums mt-1">${s.value}</div>
-        </div>
-      `).join('');
+      ].map(s => `<div class="p-3.5 rounded-2xl bg-[var(--card)] border border-[var(--border)]"><div class="text-xs text-[var(--muted-foreground)]">${s.label}</div><div class="text-xl font-bold tabular-nums mt-1">${s.value}</div></div>`).join('');
 
       const wrap = document.getElementById('invoices-list');
       const empty = document.getElementById('invoices-empty');
-      if (!list.length) {
-        wrap.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
+      if (!list.length) { wrap.innerHTML = ''; empty.classList.remove('hidden'); return; }
       empty.classList.add('hidden');
-
       wrap.innerHTML = list.map(inv => `
         <div class="p-4 rounded-2xl bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="space-y-1 min-w-0">
@@ -1615,10 +1942,7 @@
               <span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">${esc(inv.payment)}</span>
               <span class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(inv.date)}</span>
             </div>
-            <div class="text-xs text-[var(--muted-foreground)]">
-              العميل: <span class="text-[var(--foreground)] font-semibold">${esc(inv.customer)}</span>
-              · ${inv.items.length} صنف (${inv.items.map(i => esc(i.name)).join('، ')})
-            </div>
+            <div class="text-xs text-[var(--muted-foreground)]">العميل: <span class="text-[var(--foreground)] font-semibold">${esc(inv.customer)}</span> · ${inv.items.length} صنف (${inv.items.map(i => esc(i.name)).join('، ')})</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <div class="text-base font-bold tabular-nums ml-2">${formatPrice(inv.totalSDG)}</div>
@@ -1632,11 +1956,7 @@
     function deleteInvoice(id) {
       const inv = state.invoices.find(x => x.id === id);
       if (!inv) return;
-      // Restore stock on cancel
-      inv.items.forEach(it => {
-        const p = state.products.find(x => x.id === it.id);
-        if (p) p.stock += it.qty;
-      });
+      inv.items.forEach(it => { const p = state.products.find(x => x.id === it.id); if (p) p.stock += it.qty; });
       state.invoices = state.invoices.filter(x => x.id !== id);
       saveState();
       applySettingsToChrome();
@@ -1645,68 +1965,68 @@
     }
 
     // SETTINGS
-    function openSettingsModal() {
-      document.getElementById('sf-name').value = state.settings.name || 'جباره فون';
+    function openSettingsModal(focusId = null) {
+      document.getElementById('sf-name').value = state.settings.name || 'جبارة فون';
       document.getElementById('sf-tagline').value = state.settings.tagline || '';
-      document.getElementById('sf-phone').value = state.settings.phone || '';
-      document.getElementById('sf-address').value = state.settings.address || '';
+      document.getElementById('sf-phone').value = state.settings.phone || '0912703131';
+      document.getElementById('sf-address').value = state.settings.address || 'كوستي السوق الكبير — ولاية النيل الأبيض، السودان';
+      document.getElementById('sf-hours').value = state.settings.hours || 'يومياً: 9 صباحاً – 9 مساءً';
       document.getElementById('sf-rate').value = state.settings.rate || 2500;
+      document.getElementById('sf-maps').value = state.settings.mapsUrl || DEFAULT_MAPS_URL;
+      document.getElementById('sf-facebook').value = state.settings.facebookUrl || '';
+      document.getElementById('sf-tiktok').value = state.settings.tiktokUrl || '';
       document.getElementById('settings-modal').classList.remove('hidden');
+      if (focusId) {
+        setTimeout(() => {
+          const el = document.getElementById(focusId);
+          if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        }, 120);
+      }
     }
 
     function saveSettings(e) {
       e.preventDefault();
-      state.settings.name = document.getElementById('sf-name').value.trim() || 'جباره فون';
+      state.settings.name = document.getElementById('sf-name').value.trim() || 'جبارة فون';
       state.settings.tagline = document.getElementById('sf-tagline').value.trim();
-      state.settings.phone = document.getElementById('sf-phone').value.trim();
-      state.settings.address = document.getElementById('sf-address').value.trim();
+      state.settings.phone = document.getElementById('sf-phone').value.trim() || '0912703131';
+      state.settings.address = document.getElementById('sf-address').value.trim() || 'كوستي السوق الكبير';
+      state.settings.hours = document.getElementById('sf-hours').value.trim();
       state.settings.rate = Math.max(1, Number(document.getElementById('sf-rate').value) || 2500);
+      state.settings.mapsUrl = document.getElementById('sf-maps').value.trim() || DEFAULT_MAPS_URL;
+      state.settings.facebookUrl = document.getElementById('sf-facebook').value.trim();
+      state.settings.tiktokUrl = document.getElementById('sf-tiktok').value.trim();
       saveState();
       applySettingsToChrome();
       closeModal('settings-modal');
       renderAll();
-      showToast('تم حفظ إعدادات المحل');
+      showToast('تم حفظ إعدادات المحل والروابط');
     }
 
     function resetDemoData() {
       state = structuredClone(DEFAULT_DATA);
       saveState();
       applySettingsToChrome();
-      populateBrandFilter();
       renderAll();
-      showToast('تمت استعادة البيانات الافتراضية');
+      showToast('تمت استعادة الكتالوج الحديث (2024 – 2026)');
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
-
-    function renderAll() {
-      renderStore();
-      renderRepairs();
-      renderInventory();
-      renderInvoices();
-    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function renderAll() { renderStore(); renderRepairs(); renderInventory(); renderInvoices(); }
 
     let deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
       const btn = document.getElementById('install-pwa-btn');
       if (btn) btn.classList.add('hidden');
-      showToast('تم تثبيت تطبيق جباره فون بنجاح');
+      showToast('تم تثبيت تطبيق جبارة فون بنجاح');
     });
 
     async function triggerInstallPWA() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const choice = await deferredInstallPrompt.userChoice;
-        if (choice && choice.outcome === 'accepted') {
-          showToast('جاري تثبيت تطبيق جباره فون...');
-        }
+        if (choice && choice.outcome === 'accepted') showToast('جاري تثبيت تطبيق جبارة فون...');
         deferredInstallPrompt = null;
       } else {
         document.getElementById('install-modal').classList.remove('hidden');
@@ -1715,21 +2035,20 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['product-detail-modal', 'cart-modal', 'product-form-modal', 'repair-modal', 'settings-modal', 'receipt-modal', 'install-modal']
-          .forEach(closeModal);
+        ['product-detail-modal', 'cart-modal', 'product-form-modal', 'repair-modal', 'settings-modal', 'receipt-modal', 'install-modal'].forEach(closeModal);
       }
     });
 
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
       });
     }
+
     // Boot
     applySettingsToChrome();
+    renderBrandChips();
     renderCategoryChips();
-    populateBrandFilter();
     switchTab('store');
   </script>
 </body>

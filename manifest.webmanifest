@@ -1,15 +1,15 @@
 {
-  "name": "جباره فون — إدارة المحل والمبيعات",
-  "short_name": "جباره فون",
-  "description": "تطبيق محل جباره فون — كوستي السوق الكبير (هاتف: 0912703131) لإدارة المبيعات والكتالوج والصيانة والمخزون والفواتير.",
+  "name": "جبارة فون — GOBARA phone",
+  "short_name": "جبارة فون",
+  "description": "التطبيق الرسمي لمحل جبارة فون — كوستي السوق الكبير (0912703131). أحدث هواتف سامسونج وهواوي وريلمي وهونر مع إدارة المبيعات والصيانة والفواتير.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#0b4f54",
+  "theme_color": "#0b4f54",
   "categories": ["business", "shopping", "utilities"],
   "icons": [
     {

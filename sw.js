@@ -1,9 +1,13 @@
-const CACHE_NAME = 'jabara-phone-v1.0.0';
+const CACHE_NAME = 'jabara-phone-v2.0.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './manifest.webmanifest',
+  './assets/logo.png',
+  './assets/logo-mark.png',
+  './assets/logo-mark-transparent.png',
+  './assets/shop-owner.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',
@@ -38,7 +42,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network first with offline cache fallback
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
@@ -52,7 +55,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets: cache first, update in background
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const fetchPromise = fetch(event.request)
